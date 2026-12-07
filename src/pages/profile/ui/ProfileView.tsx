@@ -1,21 +1,31 @@
 import { Link } from 'react-router-dom'
 import { User } from 'lucide-react'
 import { MainLayout } from '../../../widgets/main-layout'
+import { GoalsList, type GoalsTab } from '../../../widgets/goals-list'
+import { SideCards } from '../../../widgets/side-cards'
+import type { GoalSummary } from '../../../entities/goal'
 import type { Profile } from '../../../features/profile/model/types'
 import { ROUTES } from '../../../shared/config/routes'
-import { PROFILE_VIEW_TEXTS as T } from '../../../shared/config/texts'
-import GoalsSection from './GoalsSection'
-import SideCards from './SideCards'
+import { GOALS_TEXTS as G, PROFILE_VIEW_TEXTS as T } from '../../../shared/config/texts'
+import StatsRow from '../../../shared/ui/StatsRow'
 import styles from './ProfileView.module.css'
+
+// Вкладки блока «Мои цели и пакты» в профиле
+const GOAL_TABS: GoalsTab[] = [
+    { key: 'all', label: G.tabAll, empty: G.emptyAll },
+    { key: 'inPact', label: G.tabInPact, empty: G.emptyInPact },
+    { key: 'completed', label: G.tabCompleted, empty: G.emptyCompleted },
+]
 
 interface ProfileViewProps {
     profile: Profile
+    goals?: GoalSummary[]
 }
 
 // Аватар показываем, только если это настоящая ссылка
 const isHttpUrl = (url: string | null) => /^https?:\/\//i.test(url ?? '')
 
-export default function ProfileView({ profile }: ProfileViewProps) {
+export default function ProfileView({ profile, goals = [] }: ProfileViewProps) {
     const stats = [
         { label: T.completedGoals, value: profile.stats?.completedGoals ?? 0 },
         { label: T.activeGoals, value: profile.stats?.activePacts ?? 0 },
@@ -53,17 +63,10 @@ export default function ProfileView({ profile }: ProfileViewProps) {
             </Link>
         </section>
 
-        <section className={styles.stats} aria-label={T.statsLabel}>
-            {stats.map(({ label, value }) => (
-            <div key={label} className={styles.card}>
-                <span className={styles.value}>{value}</span>
-                <span className={styles.label}>{label}</span>
-            </div>
-            ))}
-        </section>
+        <StatsRow items={stats} ariaLabel={T.statsLabel} />
 
         <div className={styles.columns}>
-            <GoalsSection />
+            <GoalsList title={G.title} tabs={GOAL_TABS} goals={goals} />
             <SideCards achievements={profile.achievements ?? []} />
         </div>
         </MainLayout>

@@ -1,0 +1,192 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.twoCols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.textarea {
+    min-height: 96px;
+    resize: vertical;
+}
+
+.hint {
+    margin: 0;
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+}
+
+/* Этапы */
+.milestones {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.legend {
+    margin-bottom: 4px;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    color: var(--color-text);
+}
+
+.milestoneRow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 170px auto;
+    gap: 8px;
+    align-items: start;
+}
+
+.milestoneField {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.removeButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: #ffffff;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+}
+
+.removeButton:hover {
+    color: var(--color-danger);
+    border-color: var(--color-danger);
+}
+
+.addButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    padding: 8px 14px;
+    border: 1px solid var(--color-primary);
+    border-radius: 8px;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-primary);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.addButton:hover {
+    background: var(--color-soft);
+}
+
+.removeButton:focus-visible,
+.addButton:focus-visible,
+.cancelButton:focus-visible,
+.submitButton:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* Кнопки внизу */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.cancelButton,
+.submitButton {
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.cancelButton {
+    border: 1px solid var(--color-primary);
+    background: #ffffff;
+    color: var(--color-primary);
+}
+
+.cancelButton:hover {
+    background: var(--color-soft);
+}
+
+.submitButton {
+    border: 1px solid var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-text);
+}
+
+.submitButton:hover:not(:disabled) {
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+}
+
+.submitButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Цель создана */
+.success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 24px 0 8px;
+    text-align: center;
+}
+
+.successTitle {
+    margin: 0;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 32px;
+    letter-spacing: normal;
+    color: var(--color-text);
+}
+
+.successText {
+    margin: 0 0 16px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+}
+
+@media (max-width: 560px) {
+    .twoCols {
+        grid-template-columns: 1fr;
+    }
+
+    .milestoneRow {
+        grid-template-columns: 1fr;
+    }
+
+    .removeButton {
+        justify-self: end;
+    }
+}

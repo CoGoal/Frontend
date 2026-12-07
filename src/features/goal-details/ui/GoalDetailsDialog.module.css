@@ -1,0 +1,232 @@
+.view {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chip {
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--color-soft);
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--color-primary);
+}
+
+.chipStatus {
+    background: var(--color-mint);
+    color: var(--color-accent-pressed);
+}
+
+.goalTitle {
+    margin: 0;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 32px;
+    letter-spacing: normal;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+}
+
+.author {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: #ffffff;
+    object-fit: cover;
+}
+
+.description {
+    margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-text);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+}
+
+.fact {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+}
+
+.factLabel {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+}
+
+.factValue {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+}
+
+.sectionTitle {
+    margin: 0 0 8px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: normal;
+    color: var(--color-text);
+}
+
+.milestones {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.milestone {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+}
+
+.milestoneTitle {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+}
+
+.milestoneDate {
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+}
+
+.milestoneStatus {
+    flex-shrink: 0;
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+}
+
+.done {
+    color: #166534;
+}
+
+.failed {
+    color: var(--color-danger);
+}
+
+.empty {
+    margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 8px;
+}
+
+.primaryButton,
+.outlineButton {
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.primaryButton {
+    border: 1px solid var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-text);
+}
+
+.primaryButton:hover {
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+}
+
+.outlineButton {
+    border: 1px solid var(--color-primary);
+    background: #ffffff;
+    color: var(--color-primary);
+}
+
+.outlineButton:hover {
+    background: var(--color-soft);
+}
+
+.primaryButton:focus-visible,
+.outlineButton:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 24px 0;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+    text-align: center;
+}
+
+.state p {
+    margin: 0;
+}
+
+@media (max-width: 560px) {
+    .facts {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,43 @@
+.header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 8px 0 24px;
+}
+
+.title {
+    margin: 0;
+    font-family: inherit;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 36px;
+    letter-spacing: normal;
+    color: var(--color-text);
+}
+
+.subtitle {
+    margin: 4px 0 0;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+}
+
+/* Слева цели, справа узкий столбец с тремя карточками */
+.columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 24px;
+    align-items: start;
+    margin-top: 24px;
+}
+
+@media (max-width: 720px) {
+    .header {
+        flex-direction: column;
+    }
+
+    .columns {
+        grid-template-columns: 1fr;
+    }
+}

@@ -28,6 +28,7 @@
     background: none;
     color: var(--color-text);
     cursor: pointer;
+    text-decoration: none;
 }
 
 .iconButton:hover {

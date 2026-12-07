@@ -11,4 +11,7 @@ export const ENDPOINTS = {
     username: '/auth/me/username',
     profile: '/users/me',
     emailChange: '/users/me/email-change',
+    goals: '/goals',
+    categories: '/categories',
+    charities: '/charities',
 } as const

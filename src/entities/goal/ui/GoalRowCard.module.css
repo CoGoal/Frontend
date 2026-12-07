@@ -1,0 +1,118 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 16px 20px;
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(26, 10, 55, 0.06);
+}
+
+.chip {
+    align-self: flex-start;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: var(--color-mint);
+    font-size: 11px;
+    line-height: 20px;
+    color: var(--color-accent-pressed);
+}
+
+.chipDone {
+    background: var(--color-soft);
+    color: var(--color-primary);
+}
+
+.title {
+    margin: 0;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 28px;
+    letter-spacing: normal;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+}
+
+.meta {
+    margin: 0;
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+}
+
+.progress {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.progressText {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+}
+
+.progressCount {
+    color: var(--color-text);
+}
+
+.track {
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--color-border);
+}
+
+.fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--color-primary);
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 16px;
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+}
+
+.pact {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.details {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--color-primary);
+    cursor: pointer;
+}
+
+.details:hover {
+    text-decoration: underline;
+}
+
+.details:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}

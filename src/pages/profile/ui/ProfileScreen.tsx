@@ -1,4 +1,4 @@
-import ProfileGate from './ProfileGate'
+import { ProfileGate } from '../../../widgets/profile-gate'
 import ProfileView from './ProfileView'
 
 export default function ProfileScreen() {

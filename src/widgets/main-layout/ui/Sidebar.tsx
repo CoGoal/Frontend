@@ -1,6 +1,8 @@
+import { Link } from 'react-router-dom'
 import type { LucideIcon } from 'lucide-react'
 import { Bell, CircleUser, Handshake, House, Settings, Target } from 'lucide-react'
 import logoIcon from '../../../shared/ui/logo.svg'
+import { ROUTES } from '../../../shared/config/routes'
 import { APP_NAME, SIDEBAR_TEXTS as T } from '../../../shared/config/texts'
 import styles from './Sidebar.module.css'
 
@@ -11,19 +13,19 @@ interface NavItem {
     id: NavKey
     label: string
     icon: LucideIcon
+    to?: string // куда ведёт пункт. Если не указано, пункт пока ни к чему не ведёт
 }
 
 // Пункты вверху меню
 const TOP_ITEMS: NavItem[] = [
-    { id: 'home', label: T.home, icon: House },
-    { id: 'goals', label: T.goals, icon: Target },
+    { id: 'home', label: T.home, icon: House, to: ROUTES.feed },    { id: 'goals', label: T.goals, icon: Target, to: ROUTES.goals },
     { id: 'pacts', label: T.pacts, icon: Handshake },
     { id: 'notifications', label: T.notifications, icon: Bell },
 ]
 
 // Пункты внизу меню
 const BOTTOM_ITEMS: NavItem[] = [
-    { id: 'profile', label: T.profile, icon: CircleUser },
+    { id: 'profile', label: T.profile, icon: CircleUser, to: ROUTES.profile },
     { id: 'settings', label: T.settings, icon: Settings },
 ]
 
@@ -31,17 +33,22 @@ interface NavButtonProps extends NavItem {
     active: boolean
 }
 
-// Пока пункты ни к чему не ведут, поэтому это просто кнопки
-function NavButton({ label, icon: Icon, active }: NavButtonProps) {
+function NavButton({ label, icon: Icon, to, active }: NavButtonProps) {
+    const className = `${styles.item} ${active ? styles.itemActive : ''}`
+    const current = active ? 'page' : undefined
+    const icon = <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
+
+    if (to) {
+        return (
+        <Link to={to} className={className} aria-label={label} title={label} aria-current={current}>
+            {icon}
+        </Link>
+        )
+    }
+
     return (
-        <button
-        type="button"
-        className={`${styles.item} ${active ? styles.itemActive : ''}`}
-        aria-label={label}
-        title={label}
-        aria-current={active ? 'page' : undefined}
-        >
-        <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
+        <button type="button" className={className} aria-label={label} title={label} aria-current={current}>
+        {icon}
         </button>
     )
 }

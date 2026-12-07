@@ -63,6 +63,58 @@ export const CONFIRM_EMAIL_TEXTS = {
     submitting: 'Подтверждаем…',
     backToLogin: 'Вернуться ко входу',
 }
+
+export const PROFILE_PAGE_TEXTS = {
+    pageTitle: 'Мой профиль',
+    logout: 'Выйти',
+    logoutAll: 'Выйти на всех устройствах',
+    summaryLabel: 'Данные профиля',
+    avatarAlt: 'Аватар',
+    coins: (count: number) => `${count} монет`,
+
+  // Имя и аватар
+    profileFormLabel: 'Редактирование профиля',
+    profileFormTitle: 'Имя и аватар',
+    nameLabel: 'Имя',
+    nameInvalid: `Введите имя от 1 до ${LIMITS.nameMax} символов`,
+    avatarLabel: 'Ссылка на аватар',
+    avatarInvalid: 'Укажите ссылку, начинающуюся с http:// или https://',
+    avatarTooLong: 'Ссылка слишком длинная',
+    avatarHint: 'Чтобы убрать аватар, оставьте ссылку пустой.',
+    profileSubmit: 'Сохранить профиль',
+    profileSaved: 'Профиль сохранён',
+
+  // Логин
+    usernameFormLabel: 'Смена логина',
+    usernameFormTitle: 'Логин для входа',
+    usernameLabel: 'Новый username',
+    usernameInvalid: `От ${LIMITS.usernameMin} до ${LIMITS.usernameMax} символов: латинские буквы, цифры и _`,
+    usernameSubmit: 'Изменить логин',
+    usernameSaved: 'Логин изменён. Используйте его при следующем входе.',
+
+  // Пароль
+    passwordFormLabel: 'Смена пароля',
+    passwordFormTitle: 'Смена пароля',
+    currentPassword: 'Текущий пароль',
+    currentPasswordRequired: 'Введите текущий пароль',
+    newPassword: 'Новый пароль',
+    confirmPassword: 'Повторите новый пароль',
+    passwordsMismatch: 'Пароли не совпадают',
+    passwordHint: 'После смены пароля нужно будет войти снова.',
+    passwordSubmit: 'Изменить пароль',
+
+  // Email
+    emailFormLabel: 'Смена email',
+    emailFormTitle: 'Смена email',
+    newEmailLabel: 'Новый email',
+    emailInvalid: 'Введите корректный email',
+    emailPasswordLabel: 'Пароль для смены email',
+    emailSubmit: 'Отправить подтверждение',
+    emailSent: 'Письмо отправлено на новый адрес. Подтвердите email по ссылке из письма.',
+
+    backToProfile: 'Назад в профиль',
+}
+
 export const REGISTER_TEXTS = {
     title: 'Регистрация',
 
@@ -228,4 +280,149 @@ export const EDIT_PROFILE_TEXTS = {
   nothingChanged: 'Вы ничего не изменили',
   profileSaved: 'Изменения сохранены',
   emailSent: 'Письмо отправлено на новый адрес. Подтвердите email по ссылке из письма.',
+}
+
+export const GOAL_CARD_TEXTS = {
+  noPact: 'Пакта пока нет',
+  inPactWith: 'В пакте с',
+  makePact: 'Заключить пакт',
+  details: 'Подробнее',
+  coinForms: ['монета', 'монеты', 'монет'] as const,
+}
+
+export const GOALS_PAGE_TEXTS = {
+  title: 'Мои цели',
+  subtitle: 'Управляй своими целями и отслеживай прогресс',
+  create: 'Создать цель',
+  statsLabel: 'Статистика целей',
+  total: 'Всего целей',
+  inProgress: 'Цели в процессе',
+  completed: 'Завершенные цели',
+  coins: 'Баланс монет',
+  listTitle: 'Мои цели',
+  tabAll: 'Все',
+  tabInProgress: 'В процессе',
+  tabCompleted: 'Завершенные',
+  tabInPact: 'В пакте',
+  tabPersonal: 'Личные',
+  emptyAll: 'Пока целей нет',
+  emptyInProgress: 'Пока нет целей в процессе',
+  emptyCompleted: 'Пока нет завершённых целей',
+  emptyInPact: 'Пока нет целей в пакте',
+  emptyPersonal: 'Пока нет личных целей',
+}
+
+export const CREATE_GOAL_TEXTS = {
+  label: 'Создать цель',
+  dialogTitle: 'Новая цель',
+  loading: 'Загружаем категории и фонды…',
+  loadFailed: 'Не удалось загрузить категории и фонды',
+  retry: 'Повторить',
+  failed: 'Не удалось создать цель',
+
+  titleLabel: 'Название',
+  titlePlaceholder: 'Например, пробежать первый марафон',
+  titleRequired: 'Введите название',
+  titleTooLong: `Не больше ${LIMITS.goalTitleMax} символов`,
+  descriptionLabel: 'Описание',
+  descriptionPlaceholder: 'Расскажите, чего хотите добиться и какого напарника ищете',
+  descriptionTooLong: `Не больше ${LIMITS.goalDescriptionMax} символов`,
+  categoryLabel: 'Категория',
+  categoryPlaceholder: 'Выберите категорию',
+  categoryRequired: 'Выберите категорию',
+  deadlineLabel: 'Дедлайн',
+  deadlineRequired: 'Укажите дату',
+  deadlineInPast: 'Дата должна быть в будущем',
+  depositLabel: 'Сумма залога, монет',
+  depositPlaceholder: '500',
+  depositInvalid: 'Введите сумму больше нуля',
+  charityLabel: 'Благотворительный фонд',
+  charityPlaceholder: 'Выберите фонд',
+  charityRequired: 'Выберите фонд',
+  charityHint: 'Фонд, в пользу которого может быть перечислен залог',
+
+  milestonesTitle: 'Этапы',
+  milestonesHint: 'Необязательно. Разбейте цель на шаги со своими сроками',
+  milestoneTitleLabel: 'Название этапа',
+  milestoneDeadlineLabel: 'Дедлайн этапа',
+  milestoneTitleRequired: 'Введите название этапа',
+  milestoneDeadlineRequired: 'Укажите дату этапа',
+  milestoneAfterGoal: 'Не позже дедлайна цели',
+  addMilestone: 'Добавить этап',
+  removeMilestone: 'Удалить этап',
+
+  inviteLabel: 'Пригласить напарника',
+  invitePlaceholder: 'username напарника',
+  inviteHint: 'Необязательно. Если не указывать, цель появится в ленте',
+  inviteInvalid: 'Некорректный username',
+
+  cancel: 'Отмена',
+  submit: 'Создать цель',
+  submitting: 'Создаём…',
+  successTitle: 'Цель создана',
+  successText: 'Она появится в списке «Мои цели»',
+  done: 'Готово',
+}
+
+export const MODAL_TEXTS = {
+  close: 'Закрыть',
+}
+
+export const GOAL_DETAILS_TEXTS = {
+  dialogTitle: 'Подробности цели',
+  loading: 'Загружаем цель…',
+  loadFailed: 'Не удалось загрузить цель',
+  retry: 'Повторить',
+  deadline: 'Дедлайн',
+  deposit: 'Залог',
+  charity: 'Благотворительный фонд',
+  created: 'Создана',
+  noDescription: 'Описание не указано',
+  milestones: 'Этапы',
+  noMilestones: 'Этапов нет',
+  statusActive: 'Активна',
+  statusCompleted: 'Завершена',
+  statusCancelled: 'Отменена',
+  milestonePending: 'Ожидает',
+  milestoneInProgress: 'В работе',
+  milestoneCompleted: 'Выполнен',
+  milestoneFailed: 'Не выполнен',
+  close: 'Закрыть',
+}
+
+export const FEED_TEXTS = {
+  title: 'Лента целей',
+  searchLabel: 'Поиск',
+  searchPlaceholder: 'Найти цель или напарника',
+  category: 'Категория',
+  deadline: 'Дедлайн',
+  deadlineWeek: 'В течение недели',
+  deadlineMonth: 'В течение месяца',
+  deposit: 'Залог',
+  depositLow: 'До 200 монет',
+  depositMedium: 'От 201 до 500 монет',
+  depositHigh: 'Более 500 монет',
+  sortLabel: 'Сортировка',
+  sortDeadlineAsc: 'Ближайший дедлайн',
+  sortDeadlineDesc: 'Дальний дедлайн',
+  sortNewest: 'Сначала новые',
+  emptyAll: 'В ленте пока нет целей',
+  emptyFiltered: 'Ничего не найдено. Попробуйте изменить фильтры',
+  participantForms: ['участник', 'участника', 'участников'] as const,
+}
+
+export const GOAL_ROW_TEXTS = {
+  statusInProgress: 'В процессе',
+  statusCompleted: 'Завершена',
+  createdOn: 'Создана',
+  progress: 'Прогресс',
+  of: 'из',
+  noMilestones: 'Без этапов',
+  milestoneForms: ['этапа', 'этапов', 'этапов'] as const,
+  deadline: 'Дедлайн',
+  deposit: 'Залог',
+  pactActive: 'Есть активный пакт',
+  pactDone: 'Пакт завершён',
+  noPact: 'Пакта пока нет',
+  details: 'Подробнее',
 }

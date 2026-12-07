@@ -6,4 +6,6 @@ export const ROUTES = {
     confirmEmail: '/email-confirm',
     profile: '/profile',
     profileEdit: '/profile/edit',
+    goals: '/goals',
+    feed: '/feed',
 } as const

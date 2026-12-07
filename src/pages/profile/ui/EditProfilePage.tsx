@@ -89,9 +89,14 @@ interface Step {
 interface EditProfilePageProps {
     profile: Profile
     onLoggedOut: () => void
+    backPath?: string
 }
 
-export default function EditProfilePage({ profile, onLoggedOut }: EditProfilePageProps) {
+export default function EditProfilePage({
+    profile,
+    onLoggedOut,
+    backPath = ROUTES.profile,
+    }: EditProfilePageProps) {
     const update = useUpdateProfile()
     const usernameChange = useChangeUsername()
     const emailChange = useEmailChange()
@@ -244,7 +249,7 @@ export default function EditProfilePage({ profile, onLoggedOut }: EditProfilePag
             <p className={styles.meta}>{profile.email}</p>
 
             <div className={styles.asideActions}>
-                <Link to={ROUTES.profile} className={styles.backLink}>{T.backToProfile}</Link>
+                <Link to={backPath} className={styles.backLink}>{T.backToProfile}</Link>
                 <button
                 type="button"
                 className={styles.outlineButton}
