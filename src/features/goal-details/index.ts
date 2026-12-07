@@ -1,0 +1,1 @@
+export { default as GoalDetailsDialog } from './ui/GoalDetailsDialog'

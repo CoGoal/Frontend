@@ -1,0 +1,99 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(26, 10, 55, 0.06);
+}
+
+.category {
+    align-self: flex-end;
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--color-text);
+}
+
+.partners {
+    margin: 0;
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+    overflow-wrap: anywhere;
+}
+
+.title {
+    margin: 0;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: normal;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+}
+
+.facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin-top: 4px;
+}
+
+.fact {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--color-text);
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+.primaryButton,
+.outlineButton {
+    flex: 1;
+    padding: 8px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 20px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.primaryButton {
+    border: 1px solid var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-text);
+}
+
+.primaryButton:hover {
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+}
+
+.outlineButton {
+    border: 1px solid var(--color-primary);
+    background: #ffffff;
+    color: var(--color-primary);
+}
+
+.outlineButton:hover {
+    background: var(--color-soft);
+}
+
+.primaryButton:focus-visible,
+.outlineButton:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
