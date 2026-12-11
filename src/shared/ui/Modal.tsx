@@ -6,10 +6,12 @@ import styles from './Modal.module.css'
 interface ModalProps {
     title: string
     onClose: () => void
+    // center: окно посередине, right: выдвигающаяся панель справа
+    placement?: 'center' | 'right'
     children: ReactNode
-    }
+}
 
-    export default function Modal({ title, onClose, children }: ModalProps) {
+export default function Modal({ title, onClose, placement = 'center', children }: ModalProps) {
     const ref = useRef<HTMLDialogElement>(null)
     const titleId = useId()
 
@@ -27,7 +29,7 @@ interface ModalProps {
     return (
         <dialog
         ref={ref}
-        className={styles.dialog}
+        className={`${styles.dialog} ${placement === 'right' ? styles.right : ''}`}
         aria-labelledby={titleId}
         onClose={onClose}
         onClick={handleClick}

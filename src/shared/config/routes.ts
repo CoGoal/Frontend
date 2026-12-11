@@ -8,4 +8,5 @@ export const ROUTES = {
     profileEdit: '/profile/edit',
     goals: '/goals',
     feed: '/feed',
+    settings: '/settings',
 } as const

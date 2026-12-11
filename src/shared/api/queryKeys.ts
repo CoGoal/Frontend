@@ -5,4 +5,6 @@ export const queryKeys = {
     charities: ['charities'] as const,
     goals: ['goals'] as const,
     goal: (id: number) => ['goals', id] as const,
+    supportTickets: ['support', 'tickets'] as const,
+    notifications: ['notifications'] as const,
 }

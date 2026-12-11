@@ -7,6 +7,7 @@ import RegisterPage from '../pages/register/ui/RegisterPage'
 import ResetPasswordPage from '../pages/reset-password/ui/ResetPasswordPage'
 import ConfirmEmailPage from '../pages/confirm-email/ui/ConfirmEmailPage'
 
+
 export default function AppRoutes() {
     const navigate = useNavigate()
     const [searchParams] = useSearchParams()

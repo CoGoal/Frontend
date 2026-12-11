@@ -1,0 +1,160 @@
+.header {
+    margin: 8px 0 24px;
+}
+
+.title {
+    margin: 0;
+    font-family: inherit;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 36px;
+    letter-spacing: normal;
+    color: var(--color-text);
+}
+
+.subtitle {
+    margin: 4px 0 0;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+}
+
+.cardTitle {
+    margin: 0;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 32px;
+    letter-spacing: normal;
+    color: var(--color-text);
+}
+
+.rows {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.row dt {
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.row dd {
+    margin: 0;
+    color: var(--color-text-secondary);
+    overflow-wrap: anywhere;
+}
+
+.hint {
+    margin: 0;
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.primaryLink {
+    padding: 8px 16px;
+    border: 1px solid var(--color-primary);
+    border-radius: 8px;
+    background: var(--color-primary);
+    font-size: 14px;
+    line-height: 20px;
+    color: #ffffff;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.primaryLink:hover {
+    background: var(--color-hover);
+}
+
+.outlineButton {
+    padding: 8px 16px;
+    border: 1px solid var(--color-primary);
+    border-radius: 8px;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-primary);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.outlineButton:hover:not(:disabled) {
+    background: var(--color-soft);
+}
+
+.outlineButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.textButton {
+    align-self: flex-start;
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+}
+
+.textButton:hover:not(:disabled) {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+.textButton:disabled {
+    cursor: not-allowed;
+}
+
+.primaryLink:focus-visible,
+.outlineButton:focus-visible,
+.textButton:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+    .row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+}

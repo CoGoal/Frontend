@@ -426,3 +426,54 @@ export const GOAL_ROW_TEXTS = {
   noPact: 'Пакта пока нет',
   details: 'Подробнее',
 }
+
+export const SETTINGS_TEXTS = {
+  title: 'Настройки',
+  subtitle: 'Аккаунт и помощь',
+  accountTitle: 'Аккаунт',
+  emailLabel: 'Email',
+  usernameLabel: 'Username',
+  editProfile: 'Редактировать профиль',
+  editProfileHint: 'Имя, username, email и пароль меняются на странице редактирования',
+  logout: 'Выйти',
+  logoutAll: 'Выйти на всех устройствах',
+}
+
+export const SUPPORT_TEXTS = {
+  title: 'Поддержка',
+  description: 'Что-то не работает или есть вопрос? Опишите проблему, и мы ответим',
+  subjectLabel: 'Тема',
+  subjectPlaceholder: 'Например, не вернулся залог',
+  subjectRequired: 'Введите тему',
+  subjectTooLong: `Не больше ${LIMITS.ticketSubjectMax} символов`,
+  descriptionLabel: 'Описание',
+  descriptionPlaceholder: 'Расскажите подробнее, что произошло',
+  descriptionRequired: 'Опишите проблему',
+  descriptionTooLong: `Не больше ${LIMITS.ticketDescriptionMax} символов`,
+  submit: 'Отправить',
+  submitting: 'Отправляем…',
+  sent: 'Обращение отправлено. Ответ появится в списке ниже',
+  failed: 'Не удалось отправить обращение',
+  listTitle: 'Мои обращения',
+  listLoading: 'Загружаем обращения…',
+  listFailed: 'Не удалось загрузить обращения',
+  retry: 'Повторить',
+  listEmpty: 'Обращений пока нет',
+  adminComment: 'Ответ поддержки',
+  statusOpen: 'Открыто',
+  statusInProgress: 'В работе',
+  statusResolved: 'Решено',
+  statusRejected: 'Отклонено',
+}
+
+export const NOTIFICATIONS_TEXTS = {
+  title: 'Уведомления',
+  markAllRead: 'Отметить все как прочитанные',
+  empty: 'Уведомлений пока нет',
+  loading: 'Загружаем уведомления…',
+  loadFailed: 'Не удалось загрузить уведомления',
+  retry: 'Повторить',
+  unread: 'Не прочитано.',
+  justNow: 'только что',
+  bellWithCount: (count: number) => `Уведомления, непрочитанных: ${count}`,
+}
