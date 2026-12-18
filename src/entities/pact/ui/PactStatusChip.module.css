@@ -1,0 +1,29 @@
+.chip {
+    align-self: flex-start;
+    display: inline-block;
+    padding: 0 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    line-height: 20px;
+    white-space: nowrap;
+}
+
+.success {
+    background: var(--color-mint);
+    color: #166534;
+}
+
+.warning {
+    background: #fdf3d7;
+    color: #8a6100;
+}
+
+.neutral {
+    background: var(--color-soft);
+    color: var(--color-primary);
+}
+
+.danger {
+    background: #fdecea;
+    color: var(--color-danger);
+}

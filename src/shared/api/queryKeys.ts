@@ -7,4 +7,9 @@ export const queryKeys = {
     goal: (id: number) => ['goals', id] as const,
     supportTickets: ['support', 'tickets'] as const,
     notifications: ['notifications'] as const,
+    pacts: ['pacts'] as const,
+    pact: (id: number) => ['pacts', id] as const,
+    invitations: ['invitations'] as const,
+    publicProfile: (username: string) => ['users', username] as const,
+    checkIn: (id: number) => ['checkins', id] as const,
 }

@@ -1,0 +1,161 @@
+.view {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.question {
+    margin: -8px 0 0;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+}
+
+.person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.personText {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.username {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-text);
+}
+
+.sub {
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: var(--color-page);
+}
+
+.goalTitle {
+    margin: 0;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: normal;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 13px;
+    line-height: 20px;
+}
+
+.rowDivided {
+    margin-top: 4px;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-border);
+}
+
+.label {
+    color: var(--color-text-secondary);
+}
+
+.value {
+    color: var(--color-text);
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.valuePrimary {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.warning {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #fdf3d7;
+    font-size: 13px;
+    line-height: 20px;
+    color: #8a6100;
+}
+
+.warning svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.note {
+    margin: 0;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.outlineButton,
+.dangerButton {
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 20px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.outlineButton {
+    border: 1px solid var(--color-primary);
+    background: #ffffff;
+    color: var(--color-primary);
+}
+
+.outlineButton:hover:not(:disabled) {
+    background: var(--color-soft);
+}
+
+.dangerButton {
+    border: 1px solid var(--color-danger);
+    background: var(--color-danger);
+    color: #ffffff;
+}
+
+.dangerButton:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+.outlineButton:disabled,
+.dangerButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.outlineButton:focus-visible,
+.dangerButton:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}

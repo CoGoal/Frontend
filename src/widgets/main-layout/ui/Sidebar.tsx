@@ -23,7 +23,7 @@ interface NavItem {
 const TOP_ITEMS: NavItem[] = [
     { id: 'home', label: T.home, icon: House, to: ROUTES.feed },
     { id: 'goals', label: T.goals, icon: Target, to: ROUTES.goals },
-    { id: 'pacts', label: T.pacts, icon: Handshake },
+    { id: 'pacts', label: T.pacts, icon: Handshake, to: ROUTES.pacts },
     { id: 'notifications', label: T.notifications, icon: Bell },
 ]
 

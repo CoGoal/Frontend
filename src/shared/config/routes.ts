@@ -5,8 +5,9 @@ export const ROUTES = {
     reset: '/reset-password',
     confirmEmail: '/email-confirm',
     profile: '/profile',
-    profileEdit: '/profile/edit',
     goals: '/goals',
     feed: '/feed',
     settings: '/settings',
+    pacts: '/pacts',
+    pactRoute: '/pacts/:pactId',
 } as const

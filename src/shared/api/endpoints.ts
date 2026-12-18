@@ -16,4 +16,9 @@ export const ENDPOINTS = {
     charities: '/charities',
     supportTickets: '/support/tickets',
     notifications: '/notifications',
+    pacts: '/pacts',
+    invitations: '/invitations',
+    users: '/users',
+    files: '/files',
+    checkins: '/checkins',
 } as const

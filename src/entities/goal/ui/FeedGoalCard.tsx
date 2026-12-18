@@ -7,13 +7,14 @@ import styles from './FeedGoalCard.module.css'
 interface FeedGoalCardProps {
     goal: FeedGoal
     onDetails?: (goalId: number) => void
+    onJoin?: (goal: FeedGoal) => void
 }
 
 // Дата в виде 22.12.2026
 const formatDate = (iso: string) => new Date(iso).toLocaleDateString('ru-RU')
 
-export default function FeedGoalCard({ goal, onDetails }: FeedGoalCardProps) {    const hasAvatar = /^https?:\/\//i.test(goal.authorAvatarUrl ?? '')
-
+export default function FeedGoalCard({ goal, onDetails, onJoin }: FeedGoalCardProps) {
+    const hasAvatar = /^https?:\/\//i.test(goal.authorAvatarUrl ?? '')
     return (
         <article className={styles.card}>
         <div className={styles.top}>
@@ -51,9 +52,10 @@ export default function FeedGoalCard({ goal, onDetails }: FeedGoalCardProps) {  
             </li>
         </ul>
 
-        {/* Пока кнопки ни к чему не ведут, потому что страниц пактов и целей ещё нет */}
         <div className={styles.actions}>
-            <button type="button" className={styles.primaryButton}>{G.makePact}</button>
+            <button type="button" className={styles.primaryButton} onClick={() => onJoin?.(goal)}>
+                {G.makePact}
+            </button>
             <button type="button" className={styles.outlineButton} onClick={() => onDetails?.(goal.id)}>
                 {G.details}
             </button>
