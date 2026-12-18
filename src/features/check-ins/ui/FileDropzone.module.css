@@ -1,0 +1,179 @@
+.dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 140px;
+    padding: 24px;
+    border: 1.5px dashed var(--color-border);
+    border-radius: 12px;
+    background: var(--color-page);
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.dropzone:hover,
+.dropzoneActive {
+    border-color: var(--color-primary);
+    background: var(--color-soft);
+}
+
+.dropzone:focus-visible,
+.iconButton:focus-visible,
+.removeButton:focus-visible,
+.retryButton:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.uploadIcon {
+    margin-bottom: 4px;
+    color: var(--color-primary);
+}
+
+.dropTitle {
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--color-primary);
+}
+
+.dropHint {
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.cardLoaded {
+    border: 1.5px dashed var(--color-border);
+    background: var(--color-page);
+}
+
+.fileRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.fileIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--color-soft);
+    color: var(--color-primary);
+}
+
+.fileText {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.fileName {
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+}
+
+.fileSize {
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+}
+
+.iconButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border: none;
+    border-radius: 8px;
+    background: none;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+}
+
+.iconButton:hover {
+    color: var(--color-text);
+}
+
+.progressText {
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+}
+
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    line-height: 20px;
+}
+
+.ok {
+    flex-shrink: 0;
+    color: #2f855a;
+}
+
+.bad {
+    flex-shrink: 0;
+    color: var(--color-danger);
+}
+
+.removeButton {
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--color-danger);
+    cursor: pointer;
+}
+
+.removeButton:hover {
+    text-decoration: underline;
+}
+
+.errorText {
+    margin: 0;
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--color-danger);
+}
+
+.retryButton {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--color-primary);
+    border-radius: 8px;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--color-primary);
+    cursor: pointer;
+}
+
+.retryButton:hover {
+    ackground: var(--color-soft);
+}

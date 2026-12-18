@@ -1,0 +1,70 @@
+.text {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--color-page);
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--color-text);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.link,
+.fileLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--color-primary);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.link:hover,
+.fileLink:hover {
+    background: var(--color-soft);
+}
+
+.image {
+    display: block;
+    max-width: 100%;
+    max-height: 360px;
+    border-radius: 10px;
+    object-fit: contain;
+}
+
+.video {
+    overflow: hidden;
+    border-radius: 10px;
+    background: #2b2b2b;
+}
+
+.videoElement {
+    display: block;
+    width: 100%;
+    max-height: 360px;
+}
+
+.videoFallback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 200px;
+    padding: 16px;
+    color: #ffffff;
+}
+
+.videoName {
+    font-size: 12px;
+    line-height: 20px;
+    color: #b8b8b8;
+    overflow-wrap: anywhere;
+}

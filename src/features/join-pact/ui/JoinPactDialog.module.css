@@ -1,0 +1,221 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.subtitle {
+    margin: -8px 0 0;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: var(--color-page);
+}
+
+.author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.authorText {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.username {
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--color-text);
+}
+
+.reliability {
+    font-size: 13px;
+    line-height: 20px;
+    color: #2f855a;
+}
+
+.goalTitle {
+    margin: 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-border);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: normal;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+}
+
+.rows {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 13px;
+    line-height: 20px;
+}
+
+.row dt {
+    color: var(--color-text-secondary);
+}
+
+.row dd {
+    margin: 0;
+    color: var(--color-text);
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.deposit {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: var(--color-page);
+}
+
+.depositHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.depositTitle {
+    margin: 0;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: normal;
+    color: var(--color-text);
+}
+
+.depositAmount {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 32px;
+    color: var(--color-primary);
+}
+
+.depositText {
+    margin: 0;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+}
+
+.linkButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--color-primary);
+    cursor: pointer;
+}
+
+.linkButton:hover {
+    text-decoration: underline;
+}
+
+.textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.agree {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.agree input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.cancel,
+.submit {
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.cancel {
+    border: 1px solid var(--color-primary);
+    background: #ffffff;
+    color: var(--color-primary);
+}
+
+.cancel:hover {
+    background: var(--color-soft);
+}
+
+.submit {
+    border: 1px solid var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-text);
+}
+
+.submit:hover:not(:disabled) {
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+}
+
+.submit:disabled {
+    border-color: #dcdcdc;
+    background: #dcdcdc;
+    color: #7a7a7a;
+    cursor: not-allowed;
+}
+
+.cancel:focus-visible,
+.submit:focus-visible,
+.linkButton:focus-visible,
+.agree input:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}

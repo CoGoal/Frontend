@@ -1,0 +1,191 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 16px 20px;
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(26, 10, 55, 0.06);
+}
+
+/* Верхняя строка: слева вид карточки, справа статус */
+.head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 20px;
+}
+
+.label {
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--color-text);
+}
+
+.status {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 12px;
+}
+
+.chip {
+    padding: 0 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    line-height: 20px;
+    white-space: nowrap;
+}
+
+.chipWarning {
+    background: #fdf3d7;
+    color: #8a6100;
+}
+
+.chipDanger {
+    background: #fdecea;
+    color: var(--color-danger);
+}
+
+.timer {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--color-text);
+    white-space: nowrap;
+}
+
+.title {
+    margin: 0;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 28px;
+    letter-spacing: normal;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+}
+
+.text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+    overflow-wrap: anywhere;
+}
+
+.person {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.username {
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.divider {
+    width: 100%;
+    height: 0;
+    margin: 4px 0 0;
+    border: 0;
+    border-top: 1px solid var(--color-border);
+}
+
+.note {
+    margin: 0;
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+}
+
+/* Кнопки внизу карточки, всегда справа */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.outlineButton,
+.primaryButton {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 20px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.outlineButton {
+    border: 1px solid var(--color-primary);
+    background: #ffffff;
+    color: var(--color-primary);
+}
+
+.outlineButton:hover:not(:disabled) {
+    background: var(--color-soft);
+}
+
+.primaryButton {
+    border: 1px solid var(--color-primary);
+    background: var(--color-primary);
+    color: #ffffff;
+}
+
+.primaryButton:hover:not(:disabled) {
+    background: var(--color-hover);
+    border-color: var(--color-hover);
+}
+
+.linkButton {
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--color-primary);
+    cursor: pointer;
+}
+
+.linkButton:hover:not(:disabled) {
+    text-decoration: underline;
+}
+
+.outlineButton:disabled,
+.primaryButton:disabled,
+.linkButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.outlineButton:focus-visible,
+.primaryButton:focus-visible,
+.linkButton:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* Текст только для программ чтения с экрана */
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
