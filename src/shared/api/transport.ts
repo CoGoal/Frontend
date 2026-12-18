@@ -59,6 +59,7 @@ export function createApiClient(
       )
       throw error
     }
+    if (path === '/HelloWorld' && text === 'Hello World!') return text
     if (text && data === null) throw new Error('Сервер вернул неожиданный ответ')
     return data
   }

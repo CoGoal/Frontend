@@ -1,4 +1,4 @@
-import { LIMITS } from './limits'
+import { LIMITS } from './limits.ts'
 
 export const NOTICES = {
     passwordChanged: 'Пароль изменён. Войдите с новым паролем.',
@@ -222,7 +222,7 @@ export const PROFILE_VIEW_TEXTS = {
   avatarAlt: 'Аватар',
   statsLabel: 'Статистика',
   completedGoals: 'Выполнено целей',
-  activeGoals: 'Активные цели',
+  activeGoals: 'Активные пакты',
   completedPacts: 'Завершено пактов',
   coins: 'Баланс монет',
   edit: 'Редактировать',
@@ -333,9 +333,9 @@ export const CREATE_GOAL_TEXTS = {
   deadlineLabel: 'Дедлайн',
   deadlineRequired: 'Укажите дату',
   deadlineInPast: 'Дата должна быть в будущем',
-  depositLabel: 'Сумма залога, монет',
+  depositLabel: 'Залог с участника, ₽',
   depositPlaceholder: '500',
-  depositInvalid: 'Введите сумму больше нуля',
+  depositInvalid: 'Укажите сумму от 0,01 ₽ с точностью до копеек',
   charityLabel: 'Благотворительный фонд',
   charityPlaceholder: 'Выберите фонд',
   charityRequired: 'Выберите фонд',
@@ -399,9 +399,9 @@ export const FEED_TEXTS = {
   deadlineWeek: 'В течение недели',
   deadlineMonth: 'В течение месяца',
   deposit: 'Залог',
-  depositLow: 'До 200 монет',
-  depositMedium: 'От 201 до 500 монет',
-  depositHigh: 'Более 500 монет',
+  depositLow: 'До 200 ₽',
+  depositMedium: 'Свыше 200 до 500 ₽',
+  depositHigh: 'Более 500 ₽',
   sortLabel: 'Сортировка',
   sortDeadlineAsc: 'Ближайший дедлайн',
   sortDeadlineDesc: 'Дальний дедлайн',
@@ -421,7 +421,7 @@ export const GOAL_ROW_TEXTS = {
   milestoneForms: ['этапа', 'этапов', 'этапов'] as const,
   deadline: 'Дедлайн',
   deposit: 'Залог',
-  pactActive: 'Есть активный пакт',
+  pactActive: 'Есть напарник',
   pactDone: 'Пакт завершён',
   noPact: 'Пакта пока нет',
   details: 'Подробнее',

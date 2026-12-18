@@ -1,3 +1,4 @@
+import { useInbox } from '../../../features/pacts/api'
 import { Bell, CircleDollarSign, CircleUser } from 'lucide-react'
 import { APP_NAME, HEADER_TEXTS as T } from '../../../shared/config/texts'
 import styles from './Header.module.css'
@@ -9,25 +10,39 @@ interface HeaderProps {
 }
 
 export default function Header({ coins }: HeaderProps) {
+    const count = useInbox().data?.length ?? 0
     return (
         <header className={styles.header}>
-        <span className={styles.brand}>{APP_NAME}</span>
-
-        <div className={styles.actions}>
-            <Link to={ROUTES.profile} className={styles.iconButton} aria-label={T.profile} title={T.profile}>
-                <CircleUser size={20} strokeWidth={1.75} aria-hidden="true" />
+            <Link to={ROUTES.feed} className={styles.brand}>
+                {APP_NAME}
             </Link>
-            <button type="button" className={styles.iconButton} aria-label={T.notifications} title={T.notifications}>
-            <Bell size={20} strokeWidth={1.75} aria-hidden="true" />
-            </button>
-            {/* Баланс показываем, только если он известен */}
-            {coins !== undefined && (
-            <div className={styles.coins} title={T.coins}>
-                <CircleDollarSign size={20} strokeWidth={1.75} aria-hidden="true" />
-                <span>{coins}</span>
+
+            <div className={styles.actions}>
+                <Link
+                    to={ROUTES.profile}
+                    className={styles.iconButton}
+                    aria-label={T.profile}
+                    title={T.profile}
+                >
+                    <CircleUser size={20} strokeWidth={1.75} aria-hidden="true" />
+                </Link>
+                <Link
+                    to={ROUTES.inbox}
+                    className={styles.iconButton}
+                    aria-label={T.notifications}
+                    title={T.notifications}
+                >
+                    <Bell size={20} strokeWidth={1.75} aria-hidden="true" />
+                    {count > 0 && <span className="cg-count">{count}</span>}
+                </Link>
+                {/* Баланс показываем, только если он известен */}
+                {coins !== undefined && (
+                    <div className={styles.coins} title={T.coins}>
+                        <CircleDollarSign size={20} strokeWidth={1.75} aria-hidden="true" />
+                        <span>{coins}</span>
+                    </div>
+                )}
             </div>
-            )}
-        </div>
         </header>
     )
 }

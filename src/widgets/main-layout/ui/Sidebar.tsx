@@ -13,20 +13,21 @@ interface NavItem {
     id: NavKey
     label: string
     icon: LucideIcon
-    to?: string // куда ведёт пункт. Если не указано, пункт пока ни к чему не ведёт
+    to: string
 }
 
 // Пункты вверху меню
 const TOP_ITEMS: NavItem[] = [
-    { id: 'home', label: T.home, icon: House, to: ROUTES.feed },    { id: 'goals', label: T.goals, icon: Target, to: ROUTES.goals },
-    { id: 'pacts', label: T.pacts, icon: Handshake },
-    { id: 'notifications', label: T.notifications, icon: Bell },
+    { id: 'home', label: T.home, icon: House, to: ROUTES.feed },
+    { id: 'goals', label: T.goals, icon: Target, to: ROUTES.goals },
+    { id: 'pacts', label: T.pacts, icon: Handshake, to: ROUTES.pacts },
+    { id: 'notifications', label: T.notifications, icon: Bell, to: ROUTES.inbox },
 ]
 
 // Пункты внизу меню
 const BOTTOM_ITEMS: NavItem[] = [
     { id: 'profile', label: T.profile, icon: CircleUser, to: ROUTES.profile },
-    { id: 'settings', label: T.settings, icon: Settings },
+    { id: 'settings', label: T.settings, icon: Settings, to: ROUTES.settings },
 ]
 
 interface NavButtonProps extends NavItem {
@@ -40,15 +41,15 @@ function NavButton({ label, icon: Icon, to, active }: NavButtonProps) {
 
     if (to) {
         return (
-        <Link to={to} className={className} aria-label={label} title={label} aria-current={current}>
-            {icon}
-        </Link>
+            <Link to={to} className={className} aria-label={label} title={label} aria-current={current}>
+                {icon}
+            </Link>
         )
     }
 
     return (
         <button type="button" className={className} aria-label={label} title={label} aria-current={current}>
-        {icon}
+            {icon}
         </button>
     )
 }
@@ -60,20 +61,20 @@ interface SidebarProps {
 export default function Sidebar({ activeItem }: SidebarProps) {
     return (
         <aside className={styles.sidebar}>
-        <img className={styles.logo} src={logoIcon} alt={APP_NAME} />
+            <img className={styles.logo} src={logoIcon} alt={APP_NAME} />
 
-        <nav className={styles.nav} aria-label={T.navLabel}>
-            <div className={styles.group}>
-            {TOP_ITEMS.map((item) => (
-                <NavButton key={item.id} {...item} active={item.id === activeItem} />
-            ))}
-            </div>
-            <div className={styles.group}>
-            {BOTTOM_ITEMS.map((item) => (
-                <NavButton key={item.id} {...item} active={item.id === activeItem} />
-            ))}
-            </div>
-        </nav>
+            <nav className={styles.nav} aria-label={T.navLabel}>
+                <div className={styles.group}>
+                    {TOP_ITEMS.map((item) => (
+                        <NavButton key={item.id} {...item} active={item.id === activeItem} />
+                    ))}
+                </div>
+                <div className={styles.group}>
+                    {BOTTOM_ITEMS.map((item) => (
+                        <NavButton key={item.id} {...item} active={item.id === activeItem} />
+                    ))}
+                </div>
+            </nav>
         </aside>
     )
 }

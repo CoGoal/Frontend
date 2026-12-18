@@ -9,11 +9,11 @@ export function matchesFilter(goal: GoalSummary, filter: GoalFilter): boolean {
         case 'all':
         return true
         case 'inProgress':
-        return !goal.completed
+        return goal.status === 'ACTIVE'
         case 'completed':
         return goal.completed
         case 'inPact':
-        return goal.partners.length > 0 && !goal.completed
+        return goal.partners.length > 0 && goal.status === 'ACTIVE'
         case 'personal':
         return goal.partners.length === 0
     }

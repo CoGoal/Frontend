@@ -5,7 +5,10 @@ export interface GoalSummary {
     category: string
     createdAt: string          // когда цель создана
     deadline: string           // дата в формате 2026-12-22T12:00:00Z
-    depositAmount: number      // сумма, которую ставит участник
+    depositAmount: string      // сумма, которую ставит участник
+    status: GoalStatus
+    pactId: number
+    pactStatus: string
     partners: string[]         // username напарников, пустой список если пакта ещё нет
     completed: boolean
     milestonesDone: number     // сколько этапов выполнено
@@ -20,7 +23,7 @@ export interface FeedGoal {
     category: string
     deadline: string
     createdAt: string
-    depositAmount: number
+    depositAmount: string
     participantsCount: number
     authorUsername: string
     authorAvatarUrl: string | null
@@ -35,6 +38,7 @@ export interface Milestone {
     title: string
     deadline: string
     status: MilestoneStatus
+    description: string | null
     completedAt: string | null
 }
 
@@ -42,7 +46,7 @@ export interface Milestone {
 export interface GoalDetails {
     id: number
     title: string
-    description: string
+    description: string | null
     category: { id: number; name: string }
     author: { id: number; username: string; name: string; avatarUrl: string | null }
     deadline: string
@@ -51,6 +55,8 @@ export interface GoalDetails {
     status: GoalStatus
     visibility: 'PUBLIC' | 'INVITE_PENDING' | 'IN_PACT'
     milestones: Milestone[]
+    pactId: number
+    participantLimit: number
     editable: boolean
     createdAt: string
 }

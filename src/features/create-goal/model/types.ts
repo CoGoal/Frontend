@@ -25,10 +25,12 @@ export interface CreateGoalBody {
     depositAmount: string
     charityId: number
     milestones?: MilestoneInput[]
+    participantLimit: number
     inviteUsername?: string
 }
 
 export interface CreatedGoal {
+    pactId: number
     id: number
     title: string
 }

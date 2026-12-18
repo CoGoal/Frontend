@@ -8,4 +8,9 @@ export const ROUTES = {
     profileEdit: '/profile/edit',
     goals: '/goals',
     feed: '/feed',
+    pacts: '/pacts',
+    inbox: '/invitations',
+    settings: '/settings',
+    user: (name: string) => '/users/' + encodeURIComponent(name),
+    pact: (id: number) => '/pacts/' + id,
 } as const
