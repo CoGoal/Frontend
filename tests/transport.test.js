@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createApiClient } from '../src/api/transport.js'
-import { parseServerError } from '../src/api/errors.js'
-import { passwordError } from '../src/utils/validators.js'
+import { createApiClient } from '../src/shared/api/transport.ts'
+import { parseServerError } from '../src/shared/api/errors.ts'
+import { passwordError } from '../src/shared/lib/validators.ts'
 
 function session() {
   let state = { accessToken: 'old-access', refreshToken: 'old-refresh', sessionId: 1 }
@@ -18,6 +18,12 @@ function session() {
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status })
 const denied = () => json({ code: 'UNAUTHORIZED' }, 401)
 const tick = () => new Promise((resolve) => setImmediate(resolve))
+
+test('only the connectivity check accepts the plain text greeting', async () => {
+  const api = createApiClient(session(), async () => new Response('Hello World!'))
+  assert.equal(await api('/HelloWorld'), 'Hello World!')
+  await assert.rejects(api('/goals'))
+})
 
 test('successful empty 202 and 204 responses are accepted', async () => {
   for (const status of [202, 204]) {

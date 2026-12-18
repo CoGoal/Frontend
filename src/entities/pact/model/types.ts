@@ -1,10 +1,8 @@
+import type { GoalDetails } from '../../goal'
 export type PactStatus = 'FORMING' | 'AWAITING_DEPOSITS' | 'ACTIVE' | 'COMPLETED' | 'CANCELLED'
 
 export type ParticipantStatus =
-    | 'INVITED'
-    | 'REQUESTED'
     | 'ACTIVE'
-    | 'REJECTED'
     | 'LEFT'
     | 'COMPLETED'
     | 'FAILED'
@@ -40,13 +38,13 @@ export interface PactSummary {
         category: { id: number; name: string }
         deadline: string
         depositAmount: string // сумма строкой, например "500.00"
+        participantLimit: number
         milestonesCount: number
     }
     participants: UserShort[]
     nextDeadline: string | null
-    myDepositStatus: DepositStatus
+    myDepositStatus: DepositStatus | null
     pendingReviewsCount: number
-    // Двух полей ниже нет в описании сервера, их нужно попросить добавить
     myCompletedMilestones: number
     myStatus: ParticipantStatus
 }
@@ -63,8 +61,8 @@ export interface PactParticipant {
     user: UserShort
     isAuthor: boolean
     status: ParticipantStatus
-    depositStatus: DepositStatus
-    depositStatusLabel: string
+    depositStatus: DepositStatus | null
+    depositStatusLabel: string | null
     completedMilestones: number
     joinedAt: string | null
 }
@@ -109,15 +107,7 @@ export interface CheckIn {
 export interface PactDetails {
     id: number
     status: PactStatus
-    goal: {
-        id: number
-        title: string
-        description: string
-        category: { id: number; name: string }
-        deadline: string
-        depositAmount: string
-        milestones: PactMilestone[]
-    }
+    goal: GoalDetails
     participants: PactParticipant[]
     financialTerms: {
         depositAmount: string

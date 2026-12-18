@@ -1,9 +1,11 @@
+import { Link, useNavigate } from 'react-router-dom'
+import { ROUTES } from '../../../shared/config/routes'
 import type { ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import { CircleDollarSign, ClipboardCheck, Handshake, Info, UserPlus } from 'lucide-react'
 import { NOTIFICATIONS_TEXTS as T } from '../../../shared/config/texts'
 import Modal from '../../../shared/ui/Modal'
-import { useMarkAllRead, useMarkRead, useNotifications } from '../api/useNotifications'
+import { useMarkRead, useNotifications } from '../api/useNotifications'
 import { formatRelative } from '../model/time'
 import type { AppNotification, NotificationKind } from '../model/types'
 import styles from './NotificationsPanel.module.css'
@@ -57,14 +59,15 @@ interface NotificationsPanelProps {
 export default function NotificationsPanel({ onClose }: NotificationsPanelProps) {
     const notifications = useNotifications()
     const markRead = useMarkRead()
-    const markAllRead = useMarkAllRead()
+    const navigate = useNavigate()
 
     const items = notifications.data
     const unread = items ? items.filter((item) => !item.read).length : 0
 
-    // Страниц, куда можно перейти, пока нет, поэтому нажатие только отмечает уведомление прочитанным
     function open(item: AppNotification) {
-        if (!item.read) markRead.mutate(item.id)
+        if (!item.read) markRead.mutate([item.id])
+        navigate(ROUTES.inbox + '?id=' + item.id)
+        onClose()
     }
 
     let content: ReactNode
@@ -81,8 +84,8 @@ export default function NotificationsPanel({ onClose }: NotificationsPanelProps)
                 <button
                 type="button"
                 className={styles.markAll}
-                disabled={unread === 0 || markAllRead.isPending}
-                onClick={() => markAllRead.mutate()}
+                disabled={unread === 0 || markRead.isPending}
+                onClick={() => markRead.mutate(sorted.map(item => item.id))}
                 >
                 {T.markAllRead}
                 </button>
@@ -111,6 +114,7 @@ export default function NotificationsPanel({ onClose }: NotificationsPanelProps)
 
     return (
         <Modal title={T.title} onClose={onClose} placement="right">
+        <Link to={ROUTES.inbox} onClick={onClose} className="cg-link">Все приглашения и отклики →</Link>
         {content}
         </Modal>
     )

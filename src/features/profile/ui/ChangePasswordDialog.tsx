@@ -4,7 +4,6 @@ import { CHANGE_PASSWORD_TEXTS as T } from '../../../shared/config/texts'
 import { passwordError } from '../../../shared/lib/validators'
 import auth from '../../../shared/ui/auth.module.css'
 import Modal from '../../../shared/ui/Modal'
-import ResultView from '../../../shared/ui/ResultView'
 import { useChangePassword } from '../api'
 import styles from './ChangeEmailDialog.module.css'
 
@@ -21,7 +20,6 @@ export default function ChangePasswordDialog({ onClose }: ChangePasswordDialogPr
     const [next, setNext] = useState('')
     const [confirm, setConfirm] = useState('')
     const [errors, setErrors] = useState<Errors>({})
-    const [done, setDone] = useState(false)
 
     // Убирает ошибку поля, когда его начинают исправлять
     const clear = (field: string) => setErrors((prev) => ({ ...prev, [field]: undefined, form: undefined }))
@@ -41,7 +39,6 @@ export default function ChangePasswordDialog({ onClose }: ChangePasswordDialogPr
         change.mutate(
         { currentPassword: current, newPassword: next },
         {
-            onSuccess: () => setDone(true),
             onError: (err) =>
             setErrors(
                 parseServerError(err, {
@@ -51,14 +48,6 @@ export default function ChangePasswordDialog({ onClose }: ChangePasswordDialogPr
                 }),
             ),
         },
-        )
-    }
-
-    if (done) {
-        return (
-        <Modal title={T.doneTitle} onClose={onClose} size="narrow" hideHeader>
-            <ResultView kind="success" title={T.doneTitle} text={T.doneText} buttonText={T.done} onButton={onClose} />
-        </Modal>
         )
     }
 

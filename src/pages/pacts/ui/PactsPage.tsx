@@ -4,6 +4,7 @@ import { CircleAlert, CircleCheck, CircleX, Handshake, Mail } from 'lucide-react
 import { MainLayout } from '../../../widgets/main-layout'
 import {
     ClosedInviteCard,
+    PACT_STATUS_LABEL,
     IncomingRequestCard,
     OutgoingRequestCard,
     PactCard,
@@ -65,13 +66,14 @@ export default function PactsPage({ profile, basePath = ROUTES.pacts }: PactsPag
     const publish = usePublishGoal()
 
     const [tab, setTab] = useState<TabKey>('all')
+    const [status, setStatus] = useState('')
     const [viewed, setViewed] = useState<PactInvitation | null>(null)
 
     const pacts = pactsQuery.data ?? []
     const incoming = incomingQuery.data ?? []
     const outgoingPending = pendingQuery.data ?? []
     const summary = summarize(pacts, incoming)
-      // Пакт, в котором есть отчёт напарника, ожидающий моей проверки
+    // Пакт, в котором есть отчёт напарника, ожидающий моей проверки
     const reviewPact = pacts.find((pact) => pact.pendingReviewsCount > 0)
 
     // Мои отклики на чужие цели и мои приглашения, на которые ещё не ответили
@@ -79,7 +81,10 @@ export default function PactsPage({ profile, basePath = ROUTES.pacts }: PactsPag
     const outgoingInvites = outgoingPending.filter((item) => item.kind === 'INVITE')
     // Просроченные и отклонённые приглашения показываем, пока цель скрыта из ленты
     const closedInvites = [...(expiredQuery.data ?? []), ...(declinedQuery.data ?? [])].filter(
-        (item) => item.kind === 'INVITE' && item.goal.visibility !== 'PUBLIC',
+        (item) =>
+            item.kind === 'INVITE' &&
+            item.goal.visibility === 'INVITE_PENDING' &&
+            !outgoingInvites.some((i) => i.goal.id === item.goal.id),
     )
 
     const invitationQueries = [incomingQuery, pendingQuery, expiredQuery, declinedQuery]
@@ -98,7 +103,7 @@ export default function PactsPage({ profile, basePath = ROUTES.pacts }: PactsPag
     const attention: string[] = []
     if (summary.pendingReviews > 0) {
         attention.push(
-        `${summary.pendingReviews} ${pluralize(summary.pendingReviews, T.evidenceForms)} ${T.onReview}`,
+            `${summary.pendingReviews} ${pluralize(summary.pendingReviews, T.evidenceForms)} ${T.onReview}`,
         )
     }
     if (summary.invitations > 0) {
@@ -114,80 +119,92 @@ export default function PactsPage({ profile, basePath = ROUTES.pacts }: PactsPag
 
     const currentEmpty = TABS.find((item) => item.key === tab)?.empty ?? T.emptyAll
 
-    const emptyBlock = <div className={styles.empty}><p>{currentEmpty}</p></div>
-    const loading = <p className={styles.state} role="status">{T.loading}</p>
+    const emptyBlock = (
+        <div className={styles.empty}>
+            <p>{currentEmpty}</p>
+        </div>
+    )
+    const loading = (
+        <p className={styles.state} role="status">
+            {T.loading}
+        </p>
+    )
     const failed = (retry: () => void) => (
         <div className={styles.state}>
-        <p role="alert">{T.loadFailed}</p>
-        <button type="button" className={styles.retry} onClick={retry}>{T.retry}</button>
+            <p role="alert">{T.loadFailed}</p>
+            <button type="button" className={styles.retry} onClick={retry}>
+                {T.retry}
+            </button>
         </div>
     )
 
     const retryInvitations = () => {
         invitationQueries.forEach((query) => {
-        if (query.isError) query.refetch()
+            if (query.isError) query.refetch()
         })
     }
 
     let content: ReactNode
     if (tab === 'invitations') {
         if (invitationsReady) {
-        content = invitationsEmpty ? (
-            emptyBlock
-        ) : (
-            <div className={styles.list}>
-            {incoming.map((invitation) => (
-                <IncomingRequestCard
-                key={invitation.id}
-                invitation={invitation}
-                busy={busy}
-                onView={setViewed}
-                onDecline={(id) => decline.mutate(id)}
-                />
-            ))}
-            {outgoingRequests.map((invitation) => (
-                <OutgoingRequestCard
-                key={invitation.id}
-                invitation={invitation}
-                busy={busy}
-                onCancel={(id) => cancel.mutate(id)}
-                />
-            ))}
-            {outgoingInvites.map((invitation) => (
-                <PendingInviteCard key={invitation.id} invitation={invitation} />
-            ))}
-            {closedInvites.map((invitation) => (
-                <ClosedInviteCard
-                key={invitation.id}
-                invitation={invitation}
-                busy={busy}
-                onPublish={(goalId) => publish.mutate(goalId)}
-                />
-            ))}
-            </div>
-        )
+            content = invitationsEmpty ? (
+                emptyBlock
+            ) : (
+                <div className={styles.list}>
+                    {incoming.map((invitation) => (
+                        <IncomingRequestCard
+                            key={invitation.id}
+                            invitation={invitation}
+                            busy={busy}
+                            onView={setViewed}
+                            onDecline={(id) => decline.mutate(id)}
+                        />
+                    ))}
+                    {outgoingRequests.map((invitation) => (
+                        <OutgoingRequestCard
+                            key={invitation.id}
+                            invitation={invitation}
+                            busy={busy}
+                            onCancel={(id) => cancel.mutate(id)}
+                        />
+                    ))}
+                    {outgoingInvites.map((invitation) => (
+                        <PendingInviteCard key={invitation.id} invitation={invitation} />
+                    ))}
+                    {closedInvites.map((invitation) => (
+                        <ClosedInviteCard
+                            key={invitation.id}
+                            invitation={invitation}
+                            busy={busy}
+                            onPublish={(goalId) => publish.mutate(goalId)}
+                        />
+                    ))}
+                </div>
+            )
         } else if (invitationsFailed) {
-        content = failed(retryInvitations)
+            content = failed(retryInvitations)
         } else {
-        content = loading
+            content = loading
         }
     } else if (pactsQuery.data) {
-        const visible = pacts.filter(MATCH[tab])
+        const visible = pacts
+            .filter(MATCH[tab])
+            .filter((pact) => tab !== 'all' || !status || pact.status === status)
         content =
-        visible.length > 0 ? (
-            <div className={styles.list}>
-            {visible.map((pact) => (
-                <PactCard
-                key={pact.id}
-                pact={pact}
-                myUsername={profile.username}
-                detailsPath={`${basePath}/${pact.id}`}
-                />
-            ))}
-            </div>
-        ) : (
-            emptyBlock
-        )
+            visible.length > 0 ? (
+                <div className={styles.list}>
+                    {visible.map((pact) => (
+                        <PactCard
+                            key={pact.id}
+                            pact={pact}
+                            myUsername={profile.username}
+                            detailsPath={`${basePath}/${pact.id}`}
+                        />
+                    ))}
+                </div>
+            ) : (
+                emptyBlock
+            )
     } else if (pactsQuery.isError) {
         content = failed(() => pactsQuery.refetch())
     } else {
@@ -196,67 +213,103 @@ export default function PactsPage({ profile, basePath = ROUTES.pacts }: PactsPag
 
     return (
         <MainLayout coins={profile.coins} activeItem="pacts">
-        <div className={styles.header}>
-            <div>
-            <h1 className={styles.title}>{T.title}</h1>
-            <p className={styles.subtitle}>{T.subtitle}</p>
+            <div className={styles.header}>
+                <div>
+                    <h1 className={styles.title}>{T.title}</h1>
+                    <p className={styles.subtitle}>{T.subtitle}</p>
+                </div>
+                <div className="cg-row">
+                    <Link className="cg-link" to={ROUTES.inbox}>
+                        Все приглашения и отклики
+                    </Link>
+                    <Link to={ROUTES.feed} className={styles.findLink}>
+                        {T.findPartner}
+                    </Link>
+                </div>
             </div>
-            <Link to={ROUTES.feed} className={styles.findLink}>{T.findPartner}</Link>
-        </div>
 
-        <StatsRow items={stats} ariaLabel={T.statsLabel} />
+            <StatsRow items={stats} ariaLabel={T.statsLabel} />
 
-        {attention.length > 0 && (
-            <section className={styles.attention} aria-label={T.attentionTitle}>
-            <CircleAlert className={styles.attentionIcon} size={24} strokeWidth={1.75} aria-hidden="true" />
-            <div className={styles.attentionText}>
-                <h2 className={styles.attentionTitle}>{T.attentionTitle}</h2>
-                <p className={styles.attentionDetails}>{attention.join(' | ')}</p>
-            </div>
-            <button
-                type="button"
-                className={styles.attentionButton}
-                onClick={() => {
-                if (summary.invitations > 0) setTab('invitations')
-                else if (reviewPact) navigate(`${basePath}/${reviewPact.id}`)
-                else setTab('active')
-            }}
-            >
-                {T.view}
-            </button>
-            </section>
-        )}
-
-        <div className={styles.tabs} role="tablist" aria-label={T.tabsLabel}>
-            {TABS.map(({ key, label }) => (
-            <button
-                key={key}
-                type="button"
-                role="tab"
-                id={`pacts-tab-${key}`}
-                aria-selected={tab === key}
-                aria-controls="pacts-panel"
-                className={`${styles.tab} ${tab === key ? styles.tabActive : ''}`}
-                onClick={() => setTab(key)}
-            >
-                {tabLabel(key, label)}
-            </button>
-            ))}
-        </div>
-
-        <div className={styles.columns}>
-            <div id="pacts-panel" role="tabpanel" aria-labelledby={`pacts-tab-${tab}`} className={styles.panel}>
-            {actionError && (
-                <p className={styles.replyError} role="alert">
-                {parseServerError(actionError).form ?? I.actionFailed}
-                </p>
+            {attention.length > 0 && (
+                <section className={styles.attention} aria-label={T.attentionTitle}>
+                    <CircleAlert
+                        className={styles.attentionIcon}
+                        size={24}
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                    />
+                    <div className={styles.attentionText}>
+                        <h2 className={styles.attentionTitle}>{T.attentionTitle}</h2>
+                        <p className={styles.attentionDetails}>{attention.join(' | ')}</p>
+                    </div>
+                    <button
+                        type="button"
+                        className={styles.attentionButton}
+                        onClick={() => {
+                            if (summary.invitations > 0) setTab('invitations')
+                            else if (reviewPact) navigate(`${basePath}/${reviewPact.id}`)
+                            else setTab('active')
+                        }}
+                    >
+                        {T.view}
+                    </button>
+                </section>
             )}
-            {content}
-            </div>
-            <PactsAside deadlines={summary.deadlines} depositsTotal={summary.depositsTotal} />
-        </div>
 
-        {viewed && <InvitationDialog invitation={viewed} onClose={() => setViewed(null)} />}
+            {tab === 'all' && (
+                <div className="cg-form cg-row">
+                    <select
+                        aria-label="Статус пакта"
+                        value={status}
+                        onChange={(e) => setStatus(e.target.value)}
+                    >
+                        <option value="">Все статусы</option>
+                        {Object.entries(PACT_STATUS_LABEL).map(([key, label]) => (
+                            <option key={key} value={key}>
+                                {label}
+                            </option>
+                        ))}
+                    </select>
+                </div>
+            )}
+            <div className={styles.tabs} role="tablist" aria-label={T.tabsLabel}>
+                {TABS.map(({ key, label }) => (
+                    <button
+                        key={key}
+                        type="button"
+                        role="tab"
+                        id={`pacts-tab-${key}`}
+                        aria-selected={tab === key}
+                        aria-controls="pacts-panel"
+                        className={`${styles.tab} ${tab === key ? styles.tabActive : ''}`}
+                        onClick={() => {
+                            setStatus('')
+                            setTab(key)
+                        }}
+                    >
+                        {tabLabel(key, label)}
+                    </button>
+                ))}
+            </div>
+
+            <div className={styles.columns}>
+                <div
+                    id="pacts-panel"
+                    role="tabpanel"
+                    aria-labelledby={`pacts-tab-${tab}`}
+                    className={styles.panel}
+                >
+                    {actionError && (
+                        <p className={styles.replyError} role="alert">
+                            {parseServerError(actionError).form ?? I.actionFailed}
+                        </p>
+                    )}
+                    {content}
+                </div>
+                <PactsAside deadlines={summary.deadlines} depositsTotal={summary.depositsTotal} />
+            </div>
+
+            {viewed && <InvitationDialog invitation={viewed} onClose={() => setViewed(null)} />}
         </MainLayout>
     )
 }

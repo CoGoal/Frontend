@@ -3,7 +3,10 @@ import { User } from 'lucide-react'
 import { MainLayout } from '../../../widgets/main-layout'
 import { GoalsList, type GoalsTab } from '../../../widgets/goals-list'
 import { SideCards } from '../../../widgets/side-cards'
-import type { GoalSummary } from '../../../entities/goal'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { ROUTES } from '../../../shared/config/routes'
+import { useMyGoals } from '../../../features/pacts/api'
+import { ErrorLine } from '../../../features/pacts/Shared'
 import { EditProfileDialog } from '../../../features/profile'
 import type { Profile } from '../../../features/profile/model/types'
 import {
@@ -24,20 +27,22 @@ const GOAL_TABS: GoalsTab[] = [
 
 interface ProfileViewProps {
     profile: Profile
-    goals?: GoalSummary[]
 }
 
 // Аватар показываем, только если это настоящая ссылка
 const isHttpUrl = (url: string | null) => /^https?:\/\//i.test(url ?? '')
 
-export default function ProfileView({ profile, goals = [] }: ProfileViewProps) {
-    const [editOpen, setEditOpen] = useState(false)
+export default function ProfileView({ profile }: ProfileViewProps) {
+    const query = useMyGoals(profile.id)
+    const navigate = useNavigate()
+    const editOpen = useLocation().pathname === ROUTES.profileEdit
+    const close = () => navigate(ROUTES.profile, { replace: true })
     const [saved, setSaved] = useState(false)
 
     const stats = [
         { label: T.completedGoals, value: profile.stats?.completedGoals ?? 0 },
         { label: T.activeGoals, value: profile.stats?.activePacts ?? 0 },
-        { label: T.completedPacts, value: 0 }, // этого поля в описании сервера пока нет
+        { label: T.completedPacts, value: profile.stats?.completedPacts ?? query.data?.finished ?? 0 },
         { label: T.coins, value: profile.coins },
     ]
 
@@ -66,7 +71,11 @@ export default function ProfileView({ profile, goals = [] }: ProfileViewProps) {
                     </div>
                 </div>
 
-                <button type="button" className={styles.editButton} onClick={() => setEditOpen(true)}>
+                <button
+                    type="button"
+                    className={styles.editButton}
+                    onClick={() => navigate(ROUTES.profileEdit)}
+                >
                     {T.edit}
                 </button>
             </section>
@@ -74,16 +83,22 @@ export default function ProfileView({ profile, goals = [] }: ProfileViewProps) {
             <StatsRow items={stats} ariaLabel={T.statsLabel} />
 
             <div className={styles.columns}>
-                <GoalsList title={G.title} tabs={GOAL_TABS} goals={goals} />
+                {query.isPending ? (
+                    <p role="status">Загрузка…</p>
+                ) : query.error ? (
+                    <ErrorLine error={query.error} />
+                ) : (
+                    <GoalsList title={G.title} tabs={GOAL_TABS} goals={query.data?.goals ?? []} />
+                )}
                 <SideCards achievements={profile.achievements ?? []} />
             </div>
 
             {editOpen && (
                 <EditProfileDialog
                     profile={profile}
-                    onClose={() => setEditOpen(false)}
+                    onClose={close}
                     onSaved={() => {
-                        setEditOpen(false)
+                        close()
                         setSaved(true)
                     }}
                 />

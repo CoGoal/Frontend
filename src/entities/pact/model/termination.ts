@@ -15,7 +15,7 @@ export function terminationState(details: PactDetails): TerminationState {
     const active = details.status === 'ACTIVE' && me?.status === 'ACTIVE'
     const voted = termination.votedParticipantIds
 
-    if (!active) return { kind: 'none', canRequest: false }
+    if (!active || !termination.canTerminate) return { kind: 'none', canRequest: false }
 
     // Все уже согласились: ждём, пока сервер закроет пакт
     if (voted.length > 0 && voted.length >= termination.requiredVotes) {

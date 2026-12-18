@@ -10,9 +10,13 @@ export function useCreateCheckIn(pactId: number) {
     const client = useQueryClient()
     return useMutation({
         mutationFn: (body: CreateCheckInBody) =>
-        api<CheckIn>(`${ENDPOINTS.pacts}/${pactId}/checkins`, { method: 'POST', body }),
+            api<CheckIn>(`${ENDPOINTS.pacts}/${pactId}/checkins`, { method: 'POST', body }),
         // После отправки пакты нужно загрузить заново
-        onSuccess: () => client.invalidateQueries({ queryKey: queryKeys.pacts }),
+        onSuccess: () =>
+            Promise.all([
+                client.invalidateQueries({ queryKey: queryKeys.pacts }),
+                client.invalidateQueries({ queryKey: queryKeys.goals }),
+            ]),
     })
 }
 
@@ -29,11 +33,13 @@ export function useReviewCheckIn(checkInId: number) {
     const client = useQueryClient()
     return useMutation({
         mutationFn: (body: ReviewBody) =>
-        api<CheckIn>(`${ENDPOINTS.checkins}/${checkInId}/reviews`, { method: 'POST', body }),
+            api<CheckIn>(`${ENDPOINTS.checkins}/${checkInId}/reviews`, { method: 'POST', body }),
         onSuccess: () =>
-        Promise.all([
-            client.invalidateQueries({ queryKey: queryKeys.pacts }),
-            client.invalidateQueries({ queryKey: queryKeys.checkIn(checkInId) }),
-        ]),
+            Promise.all([
+                client.invalidateQueries({ queryKey: queryKeys.pacts }),
+                client.invalidateQueries({ queryKey: queryKeys.checkIn(checkInId) }),
+                client.invalidateQueries({ queryKey: queryKeys.profile }),
+                client.invalidateQueries({ queryKey: queryKeys.goals }),
+            ]),
     })
 }

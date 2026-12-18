@@ -16,4 +16,10 @@
 .content {
     flex: 1;
     padding: 0 32px 32px;
+    width: 100%;
+    max-width: 1550px;
+    margin: 0 auto;
+}
+@media(max-width:640px) {
+    .content { padding: 0 16px calc(84px + env(safe-area-inset-bottom)); }
 }

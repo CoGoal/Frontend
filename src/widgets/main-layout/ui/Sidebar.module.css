@@ -65,3 +65,21 @@
     background: var(--color-soft);
     color: var(--color-primary2);
 }
+@media (max-width: 640px) {
+    .sidebar {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        z-index: 8;
+        width: 100%;
+        height: auto;
+        border: 0;
+        border-top: 1px solid var(--color-border);
+        padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    }
+    .logo { display: none; }
+    .nav, .group { flex-direction: row; gap: 0; }
+    .nav { justify-content: space-around; }
+    .group { display: contents; }
+}

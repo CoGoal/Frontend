@@ -1,7 +1,8 @@
+import { rubles } from '../../../shared/lib/money'
 import { Link } from 'react-router-dom'
 import { Calendar, CircleDollarSign } from 'lucide-react'
 import { PACT_CARD_TEXTS as T } from '../../../shared/config/texts'
-import { formatNumericDate, toCoins } from '../../../shared/lib/format'
+import { formatNumericDate } from '../../../shared/lib/format'
 import Avatar from '../../../shared/ui/Avatar'
 import ProgressBar from '../../../shared/ui/ProgressBar'
 import { pactKind, progressText } from '../model/labels'
@@ -32,7 +33,7 @@ export default function PactCard({ pact, myUsername, detailsPath }: PactCardProp
 
         <h3 className={styles.title}>{pact.goal.title}</h3>
         <p className={styles.meta}>
-            {pact.goal.category.name} | {pactKind(pact.participants.length)}
+            {pact.goal.category.name} | {pactKind(pact.goal.participantLimit)}
         </p>
 
         <div className={styles.people}>
@@ -60,7 +61,7 @@ export default function PactCard({ pact, myUsername, detailsPath }: PactCardProp
             </span>
             <span className={styles.fact}>
                 <CircleDollarSign size={14} strokeWidth={1.75} aria-hidden="true" />
-                {T.deposit}: {toCoins(pact.goal.depositAmount)}
+                {T.deposit}: {rubles(pact.goal.depositAmount)}
             </span>
             </div>
 

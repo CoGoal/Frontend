@@ -1,4 +1,4 @@
-import { LIMITS } from '../../../shared/config/limits'
+import { LIMITS } from '../../../shared/config/limits.ts'
 import type { CheckIn, PactDetails, PactMilestone } from './types'
 
 export interface ReportTarget {

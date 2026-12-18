@@ -39,7 +39,7 @@ export default function ChangeEmailDialog({
         const address = newEmail.trim()
         const next: Errors = {}
         if (!EMAIL_RE.test(address)) next.newEmail = T.newInvalid
-        if (!password) next.password = T.passwordRequired // Уберите эту строку, если пароль не нужен
+        if (!password) next.password = T.passwordRequired
         setErrors(next)
         if (Object.keys(next).length > 0) return
 

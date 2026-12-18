@@ -1,40 +1,48 @@
-import { useMemo, useState } from 'react'
+import { JoinPactDialog } from '../../../features/join-pact'
+import { pactKind } from '../../../entities/pact'
+import { useOutgoingInvitations } from '../../../features/pacts'
+import { useEffect, useState } from 'react'
+import { useCategories } from '../../../features/create-goal/api/useDictionaries'
+import { useRead } from '../../../features/pacts/api'
+import { ErrorLine, Pager } from '../../../features/pacts/Shared'
+import type { Card, Page } from '../../../features/pacts/types'
 import { MainLayout } from '../../../widgets/main-layout'
 import { FeedGoalCard, type FeedGoal } from '../../../entities/goal'
 import { CreateGoalButton } from '../../../features/create-goal'
-import { GoalDetailsDialog } from '../../../features/goal-details'
-import { JoinPactDialog, type JoinGoalInfo } from '../../../features/join-pact'
 import type { Profile } from '../../../features/profile/model/types'
-import { FEED_TEXTS as T, JOIN_TEXTS } from '../../../shared/config/texts'
-import { DEFAULT_FILTERS, applyFilters, type FeedFilters } from '../model/filters'
+import { FEED_TEXTS as T } from '../../../shared/config/texts'
+import { DEFAULT_FILTERS, feedPath, type FeedFilters } from '../model/filters'
 import FeedFiltersBar from './FeedFiltersBar'
 import styles from './FeedPage.module.css'
+import { GoalDetailsDialog } from '../../../features/goal-details'
 
 interface FeedPageProps {
     profile: Profile
-    goals?: FeedGoal[]
 }
 
-export default function FeedPage({ profile, goals = [] }: FeedPageProps) {
+export default function FeedPage({ profile }: FeedPageProps) {
+    const [joinGoal, setJoinGoal] = useState<FeedGoal>()
+    const outgoing = useOutgoingInvitations('PENDING')
     const [filters, setFilters] = useState<FeedFilters>(DEFAULT_FILTERS)
-    const [detailsId, setDetailsId] = useState<number | null>(null)
-    const [joinGoal, setJoinGoal] = useState<JoinGoalInfo | null>(null)
+    const [details, setDetails] = useState<{ id: number; focus?: boolean }>()
 
-    // Список категорий берём из самих целей
-    const categories = useMemo(() => Array.from(new Set(goals.map((goal) => goal.category))), [goals])
-    const visible = useMemo(() => applyFilters(goals, filters), [goals, filters])
-
-    function handleJoin(item: FeedGoal) {
-        setJoinGoal({
-            id: item.id,
-            title: item.title,
-            categoryName: item.category,
-            pactType: JOIN_TEXTS.pairPact,
-            deadline: item.deadline,
-            depositAmount: item.depositAmount,
-            author: { username: item.authorUsername, avatarUrl: item.authorAvatarUrl },
-        })
-    }
+    const [page, setPage] = useState(0)
+    const [search, setSearch] = useState('')
+    useEffect(() => {
+        const timer = setTimeout(() => setSearch(filters.search), 250)
+        return () => clearTimeout(timer)
+    }, [filters.search])
+    const dictionary = useCategories()
+    const categories = dictionary.data?.map((c) => c.name) ?? []
+    const categoryId = dictionary.data?.find((c) => c.name === filters.category)?.id
+    const feed = useRead<Page<Card>>(feedPath({ ...filters, search }, page, categoryId))
+    const visible: FeedGoal[] = (feed.data?.items ?? []).map((g) => ({
+        ...g,
+        category: g.category.name,
+        description: g.description ?? '',
+        authorUsername: g.author.username,
+        authorAvatarUrl: g.author.avatarUrl,
+    }))
 
     return (
         <MainLayout coins={profile.coins} activeItem="home">
@@ -43,30 +51,70 @@ export default function FeedPage({ profile, goals = [] }: FeedPageProps) {
                 <CreateGoalButton />
             </div>
 
-            <FeedFiltersBar filters={filters} categories={categories} onChange={setFilters} />
+            <FeedFiltersBar
+                filters={filters}
+                categories={categories}
+                onChange={(next) => {
+                    setPage(0)
+                    setFilters(next)
+                }}
+            />
 
-            {visible.length > 0 ? (
+            <ErrorLine error={dictionary.error || feed.error} />
+            {feed.isPending ? (
+                <p role="status">Загружаем ленту…</p>
+            ) : feed.isError ? (
+                <button className="cg-btn" onClick={() => feed.refetch()}>
+                    Повторить
+                </button>
+            ) : visible.length > 0 ? (
                 <div className={styles.list}>
                     {visible.map((goal) => (
                         <FeedGoalCard
                             key={goal.id}
                             goal={goal}
-                            onDetails={setDetailsId}
-                            onJoin={handleJoin}
+                            onDetails={(id, focus) => {
+                                if (focus && !outgoing.data?.some((i) => i.goal.id === id)) setJoinGoal(goal)
+                                else setDetails({ id, focus })
+                            }}
                         />
                     ))}
                 </div>
             ) : (
                 <div className={styles.empty}>
-                    <p>{goals.length === 0 ? T.emptyAll : T.emptyFiltered}</p>
+                    <p>
+                        {!search &&
+                        !categoryId &&
+                        filters.deadline === 'any' &&
+                        filters.deposit === 'any' &&
+                        !page
+                            ? T.emptyAll
+                            : T.emptyFiltered}
+                    </p>
                 </div>
             )}
-
-            {detailsId !== null && (
-                <GoalDetailsDialog goalId={detailsId} onClose={() => setDetailsId(null)} />
+            <Pager page={page} total={feed.data?.totalPages ?? 0} change={setPage} />
+            {joinGoal && (
+                <JoinPactDialog
+                    goal={{
+                        id: joinGoal.id,
+                        title: joinGoal.title,
+                        categoryName: joinGoal.category,
+                        pactType: pactKind(joinGoal.participantLimit),
+                        deadline: joinGoal.deadline,
+                        depositAmount: joinGoal.depositAmount,
+                        author: { username: joinGoal.authorUsername, avatarUrl: joinGoal.authorAvatarUrl },
+                    }}
+                    onClose={() => setJoinGoal(undefined)}
+                />
             )}
-
-            {joinGoal && <JoinPactDialog goal={joinGoal} onClose={() => setJoinGoal(null)} />}
+            {details && (
+                <GoalDetailsDialog
+                    goalId={details.id}
+                    focusAction={details.focus}
+                    onClose={() => setDetails(undefined)}
+                />
+            )}
         </MainLayout>
     )
 }

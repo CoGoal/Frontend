@@ -7,7 +7,7 @@ import { USERNAME_RE } from '../../../shared/lib/validators'
 import auth from '../../../shared/ui/auth.module.css'
 import Avatar from '../../../shared/ui/Avatar'
 import Modal from '../../../shared/ui/Modal'
-import { useAccount, useChangeUsername, useUpdateProfile } from '../api' // <<< ТУТ >>> поправь путь
+import { useAccount, useChangeUsername, useUpdateProfile } from '../api'
 import { uploadAvatar } from '../api/uploadAvatar'
 import type { Profile } from '../model/types'
 import ChangePasswordDialog from './ChangePasswordDialog'
@@ -43,7 +43,7 @@ export default function EditProfileDialog({ profile, onClose, onSaved }: EditPro
     const [passwordDialogOpen, setPasswordDialogOpen] = useState(false)
 
     const currentEmail = account.data?.email ?? ''
-    const shownPhoto = preview ?? avatarUrl
+    const shownPhoto = preview ?? (avatarUrl && /^https?:\/\//i.test(avatarUrl) ? avatarUrl : null)
 
     async function handleFile(file: File | undefined) {
         if (!file) return
@@ -102,19 +102,28 @@ export default function EditProfileDialog({ profile, onClose, onSaved }: EditPro
         const next: Errors = {}
         if (!trimmed || trimmed.length > LIMITS.profileNameMax) next.name = T.nameInvalid
         if (!USERNAME_RE.test(login)) next.username = T.usernameInvalid
+        if (avatarUrl && !/^https?:\/\/\S+$/i.test(avatarUrl)) next.avatar = 'Укажите ссылку http или https'
         setErrors(next)
         if (Object.keys(next).length > 0) return
 
         setSaving(true)
         try {
-            const profileChanged = trimmed !== (profile.name ?? '') || avatarUrl !== (profile.avatarUrl || null)
+            const profileChanged =
+                trimmed !== (profile.name ?? '') || avatarUrl !== (profile.avatarUrl || null)
             if (profileChanged) {
-                const ok = await run(update.mutateAsync({ name: trimmed, avatarUrl }), { name: 'name', avatarUrl: 'avatar' })
+                const ok = await run(update.mutateAsync({ name: trimmed, avatarUrl }), {
+                    name: 'name',
+                    avatarUrl: 'avatar',
+                })
                 if (!ok) return
             }
 
             if (login !== profile.username) {
-                const ok = await run(usernameChange.mutateAsync(login), { username: 'username' }, { USERNAME_TAKEN: 'username' })
+                const ok = await run(
+                    usernameChange.mutateAsync(login),
+                    { username: 'username' },
+                    { USERNAME_TAKEN: 'username' },
+                )
                 if (!ok) return
             }
 
@@ -132,39 +141,59 @@ export default function EditProfileDialog({ profile, onClose, onSaved }: EditPro
                 <div className={styles.photo}>
                     <Avatar url={shownPhoto} size={80} />
                     <div className={styles.photoSide}>
-                        <input
-                            ref={fileInput}
-                            type="file"
-                            hidden
-                            accept={AVATAR_TYPES.join(',')}
-                            onChange={(e) => {
-                                void handleFile(e.target.files?.[0])
-                                e.target.value = ''
-                            }}
-                        />
-                        <button
-                            type="button"
-                            className={styles.photoButton}
-                            disabled={uploading}
-                            onClick={() => fileInput.current?.click()}
-                        >
-                            <CloudUpload size={18} strokeWidth={1.75} aria-hidden="true" />
-                            {uploading ? T.photoUploading : T.changePhoto}
-                        </button>
-                        <span className={styles.photoHint}>{T.photoHint}</span>
+                        {import.meta.env.VITE_FILE_UPLOAD_ENABLED === 'true' ? (
+                            <>
+                                <input
+                                    ref={fileInput}
+                                    type="file"
+                                    hidden
+                                    accept={AVATAR_TYPES.join(',')}
+                                    onChange={(e) => {
+                                        void handleFile(e.target.files?.[0])
+                                        e.target.value = ''
+                                    }}
+                                />
+                                <button
+                                    type="button"
+                                    className={styles.photoButton}
+                                    disabled={uploading}
+                                    onClick={() => fileInput.current?.click()}
+                                >
+                                    <CloudUpload size={18} strokeWidth={1.75} aria-hidden="true" />
+                                    {uploading ? T.photoUploading : T.changePhoto}
+                                </button>
+                                <span className={styles.photoHint}>{T.photoHint}</span>
+                            </>
+                        ) : (
+                            <label className={auth.label}>
+                                Ссылка на фото
+                                <input
+                                    className={auth.input}
+                                    type="url"
+                                    placeholder="https://…"
+                                    maxLength={LIMITS.avatarUrlMax}
+                                    value={avatarUrl ?? ''}
+                                    onChange={(e) => setAvatarUrl(e.target.value.trim() || null)}
+                                />
+                            </label>
+                        )}
                         {shownPhoto && (
                             <button type="button" className={styles.removePhoto} onClick={removePhoto}>
                                 {T.removePhoto}
                             </button>
                         )}
                         {(photoError || errors.avatar) && (
-                            <span className={auth.errorText} role="alert">{photoError ?? errors.avatar}</span>
+                            <span className={auth.errorText} role="alert">
+                                {photoError ?? errors.avatar}
+                            </span>
                         )}
                     </div>
                 </div>
 
                 <div className={auth.field}>
-                    <label className={auth.label} htmlFor={`${uid}-name`}>{T.nameLabel}</label>
+                    <label className={auth.label} htmlFor={`${uid}-name`}>
+                        {T.nameLabel}
+                    </label>
                     <input
                         id={`${uid}-name`}
                         className={`${auth.input} ${errors.name ? auth.inputError : ''}`}
@@ -179,7 +208,9 @@ export default function EditProfileDialog({ profile, onClose, onSaved }: EditPro
                 </div>
 
                 <div className={auth.field}>
-                    <label className={auth.label} htmlFor={`${uid}-username`}>{T.usernameLabel}</label>
+                    <label className={auth.label} htmlFor={`${uid}-username`}>
+                        {T.usernameLabel}
+                    </label>
                     <input
                         id={`${uid}-username`}
                         className={`${auth.input} ${errors.username ? auth.inputError : ''}`}
@@ -201,7 +232,11 @@ export default function EditProfileDialog({ profile, onClose, onSaved }: EditPro
                     <span className={auth.label}>{T.emailLabel}</span>
                     <div className={styles.emailRow}>
                         <span className={styles.emailValue}>{currentEmail}</span>
-                        <button type="button" className={styles.emailButton} onClick={() => setEmailDialogOpen(true)}>
+                        <button
+                            type="button"
+                            className={styles.emailButton}
+                            onClick={() => setEmailDialogOpen(true)}
+                        >
                             {T.emailChange}
                         </button>
                     </div>
@@ -212,16 +247,26 @@ export default function EditProfileDialog({ profile, onClose, onSaved }: EditPro
                     <span className={auth.label}>{T.password}</span>
                     <div className={styles.emailRow}>
                         <span className={styles.emailValue}>{T.passwordMask}</span>
-                        <button type="button" className={styles.emailButton} onClick={() => setPasswordDialogOpen(true)}>
+                        <button
+                            type="button"
+                            className={styles.emailButton}
+                            onClick={() => setPasswordDialogOpen(true)}
+                        >
                             {T.emailChange}
                         </button>
                     </div>
                 </div>
 
-                {errors.form && <div className={auth.formError} role="alert">{errors.form}</div>}
+                {errors.form && (
+                    <div className={auth.formError} role="alert">
+                        {errors.form}
+                    </div>
+                )}
 
                 <div className={styles.actions}>
-                    <button type="button" className={styles.cancel} onClick={onClose}>{T.cancel}</button>
+                    <button type="button" className={styles.cancel} onClick={onClose}>
+                        {T.cancel}
+                    </button>
                     <button type="submit" className={styles.save} disabled={saving || uploading}>
                         {saving ? T.saving : T.save}
                     </button>

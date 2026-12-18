@@ -9,6 +9,9 @@ export function useCreateGoal() {
     return useMutation({
         mutationFn: (body: CreateGoalBody) => api<CreatedGoal>(ENDPOINTS.goals, { method: 'POST', body }),
         // После создания списки целей нужно загрузить заново
-        onSuccess: () => client.invalidateQueries({ queryKey: queryKeys.goals }),
+        onSuccess: async () => {
+            await Promise.all([queryKeys.goals, ['pacts'], ['invitations']].map(queryKey =>
+                client.invalidateQueries({ queryKey })))
+        },
     })
 }

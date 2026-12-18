@@ -8,7 +8,7 @@ const VIDEO = /\.(mp4|mov|webm|m4v)(\?.*)?$/i
 const IMAGE = /\.(jpe?g|png|webp|gif)(\?.*)?$/i
 
 // Ссылки разрешаем только на http(s) и на файлы нашего сервера
-const isSafeUrl = (url: string) => /^https?:\/\//i.test(url) || url.startsWith('/')
+const isSafeUrl = (url: string) => /^https?:\/\//i.test(url) || url.startsWith('/files/')
 
 // Имя файла из адреса
 function fileNameOf(url: string): string {
@@ -44,6 +44,7 @@ export default function ProofViewer({ proof }: ProofViewerProps) {
     }
 
     const url = proof.fileUrl ?? ''
+    if (import.meta.env.VITE_FILE_UPLOAD_ENABLED !== 'true') return <code>{url}</code>
     const name = fileNameOf(url)
     if (!isSafeUrl(url)) return <p className={styles.text}>{name}</p>
 

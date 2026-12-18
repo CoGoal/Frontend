@@ -1,5 +1,5 @@
-import { VALIDATION_TEXTS as T } from '../config/texts'
-import { LIMITS } from '../config/limits'
+import { VALIDATION_TEXTS as T } from '../config/texts.ts'
+import { LIMITS } from '../config/limits.ts'
 
 // Общие правила проверки полей
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/

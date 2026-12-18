@@ -14,7 +14,7 @@ interface ToastProps {
 export default function Toast({ title, text, onClose }: ToastProps) {
     // Держим свежую функцию закрытия, чтобы таймер не сбрасывался при обновлении страницы
     const closeRef = useRef(onClose)
-    closeRef.current = onClose
+    useEffect(() => { closeRef.current = onClose }, [onClose])
 
     useEffect(() => {
         const timer = window.setTimeout(() => closeRef.current(), TOAST_DURATION_MS)

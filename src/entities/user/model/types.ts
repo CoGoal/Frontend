@@ -2,7 +2,7 @@ export interface PublicStats {
     completedGoals: number
     activePacts: number
     failedGoals: number
-    completedPacts?: number // этого поля в описании сервера пока нет
+    completedPacts?: number
 }
 
 // Профиль другого человека, который видят все

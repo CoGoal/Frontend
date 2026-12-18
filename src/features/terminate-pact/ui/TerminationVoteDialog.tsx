@@ -1,16 +1,17 @@
+import { rubles } from '../../../shared/lib/money'
 import { useState } from 'react'
 import type { PactDetails, PactParticipant } from '../../../entities/pact'
 import { parseServerError } from '../../../shared/api/errors'
 import { TERMINATION_TEXTS as T } from '../../../shared/config/texts'
-import { formatDay, toCoins } from '../../../shared/lib/format'
+import { formatDay } from '../../../shared/lib/format'
 import auth from '../../../shared/ui/auth.module.css'
 import Avatar from '../../../shared/ui/Avatar'
 import Modal from '../../../shared/ui/Modal'
 import ResultView from '../../../shared/ui/ResultView'
-import { useAnswerTermination, type TerminationDecision } from '../api/useTermination'
+import { useRequestTermination } from '../api/useTermination'
 import styles from './TerminationDialogs.module.css'
 
-type Outcome = 'terminated' | 'voted' | 'declined'
+type Outcome = 'terminated' | 'voted'
 
 interface TerminationVoteDialogProps {
     details: PactDetails
@@ -26,19 +27,16 @@ export default function TerminationVoteDialog({
     onClose,
     onToPacts,
     }: TerminationVoteDialogProps) {
-    const answer = useAnswerTermination(details.id)
+    const answer = useRequestTermination(details.id)
     const [outcome, setOutcome] = useState<Outcome | null>(null)
     const [error, setError] = useState<string | undefined>()
 
-    const deposit = toCoins(details.financialTerms.depositAmount)
+    const deposit = rubles(details.financialTerms.depositAmount)
 
-    function reply(decision: TerminationDecision) {
-        // Если я последняя, чей голос нужен, пакт будет расторгнут
-        const complete = details.termination.votedParticipantIds.length + 1 >= details.termination.requiredVotes
-
+    function reply() {
         setError(undefined)
-        answer.mutate(decision, {
-        onSuccess: () => setOutcome(decision === 'REJECT' ? 'declined' : complete ? 'terminated' : 'voted'),
+        answer.mutate(undefined, {
+        onSuccess: state => setOutcome(state.votedParticipantIds.length >= state.requiredVotes ? 'terminated' : 'voted'),
         onError: (err) => setError(parseServerError(err, { fallback: T.failed }).form),
         })
     }
@@ -82,30 +80,6 @@ export default function TerminationVoteDialog({
         )
     }
 
-    if (outcome === 'declined') {
-        return (
-        <Modal title={T.declinedTitle} onClose={onClose} size="narrow" hideHeader>
-            <ResultView
-            kind="error"
-            title={T.declinedTitle}
-            text={T.declinedText}
-            rows={[
-                {
-                label: T.pactStatus,
-                value: T.pactActive,
-                tone: 'success',
-                stacked: true,
-                extra: T.obligations,
-                extraTone: 'muted',
-                },
-            ]}
-            buttonText={T.backToPact}
-            onButton={onClose}
-            />
-        </Modal>
-        )
-    }
-
     return (
         <Modal title={T.incomingTitle} onClose={onClose}>
         <div className={styles.view}>
@@ -135,15 +109,15 @@ export default function TerminationVoteDialog({
                 type="button"
                 className={styles.outlineButton}
                 disabled={answer.isPending}
-                onClick={() => reply('REJECT')}
+                onClick={onClose}
             >
-                {T.decline}
+                {T.cancel}
             </button>
             <button
                 type="button"
                 className={styles.dangerButton}
                 disabled={answer.isPending}
-                onClick={() => reply('APPROVE')}
+                onClick={reply}
             >
                 {T.confirm}
             </button>

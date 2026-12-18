@@ -1,9 +1,10 @@
+import { rubles } from '../../../shared/lib/money'
 import { useState } from 'react'
 import { Info } from 'lucide-react'
 import type { PactDetails } from '../../../entities/pact'
 import { parseServerError } from '../../../shared/api/errors'
 import { TERMINATION_TEXTS as T } from '../../../shared/config/texts'
-import { toCoins } from '../../../shared/lib/format'
+
 import auth from '../../../shared/ui/auth.module.css'
 import Modal from '../../../shared/ui/Modal'
 import ResultView from '../../../shared/ui/ResultView'
@@ -21,7 +22,7 @@ export default function TerminateRequestDialog({ details, onClose }: TerminateRe
     const [error, setError] = useState<string | undefined>()
 
     const others = details.participants.filter((item) => item.participantId !== details.myParticipantId)
-    const deposit = toCoins(details.financialTerms.depositAmount)
+    const deposit = rubles(details.financialTerms.depositAmount)
 
     function send() {
         setError(undefined)

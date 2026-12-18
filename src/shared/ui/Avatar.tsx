@@ -9,7 +9,7 @@ interface AvatarProps {
 export default function Avatar({ url, size = 24 }: AvatarProps) {
     const style = { width: size, height: size }
 
-    if (/^https?:\/\//i.test(url ?? '')) {
+    if (/^(https?:\/\/|blob:)/i.test(url ?? '')) {
         return <img className={styles.avatar} style={style} src={url ?? undefined} alt="" referrerPolicy="no-referrer" />
     }
     return <span className={styles.avatar} style={style} aria-hidden="true" />

@@ -5,7 +5,7 @@ import styles from './PactsAside.module.css'
 
 interface PactsAsideProps {
     deadlines: DeadlineItem[]
-    depositsTotal: number
+    depositsTotal: string
 }
 
 export default function PactsAside({ deadlines, depositsTotal }: PactsAsideProps) {
@@ -43,7 +43,7 @@ export default function PactsAside({ deadlines, depositsTotal }: PactsAsideProps
 
         <section className={styles.card}>
             <h2 className={styles.title}>{T.depositsTitle}</h2>
-            <span className={styles.total}>{depositsTotal.toLocaleString('ru-RU')}</span>
+            <span className={styles.total}>{depositsTotal}</span>
             <span className={styles.caption}>{T.depositsCaption}</span>
         </section>
         </aside>

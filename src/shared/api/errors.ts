@@ -1,4 +1,4 @@
-import { SERVER_ERROR_TEXTS as T } from '../config/texts'
+import { SERVER_ERROR_TEXTS as T } from '../config/texts.ts'
 import type { ApiError } from './types'
 
 interface ParseOptions {

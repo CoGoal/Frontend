@@ -31,7 +31,7 @@ export default function SubmitProofDialog({ details, onClose }: SubmitProofDialo
     const uid = useId()
     const create = useCreateCheckIn(details.id)
     const upload = useProofUpload()
-    const [kind, setKind] = useState<ProofKind>('FILE')
+    const [kind, setKind] = useState<ProofKind>('TEXT')
     const [link, setLink] = useState('')
     const [linkTouched, setLinkTouched] = useState(false)
     const [text, setText] = useState('')
@@ -55,10 +55,10 @@ export default function SubmitProofDialog({ details, onClose }: SubmitProofDialo
     // Можно ли отправлять: доказательство выбранного вида готово
     const proofReady =
         kind === 'FILE'
-        ? uploadState.status === 'uploaded'
-        : kind === 'LINK'
-            ? linkValid
-            : textValue.length > 0 && textValue.length <= LIMITS.proofTextMax
+            ? uploadState.status === 'uploaded'
+            : kind === 'LINK'
+              ? linkValid
+              : textValue.length > 0 && textValue.length <= LIMITS.proofTextMax
     const canSubmit = proofReady && !create.isPending
 
     function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
@@ -67,11 +67,11 @@ export default function SubmitProofDialog({ details, onClose }: SubmitProofDialo
 
         let proof: ProofInput
         if (kind === 'FILE' && uploadState.status === 'uploaded') {
-        proof = { type: 'FILE', fileUrl: uploadState.url }
+            proof = { type: 'FILE', fileUrl: uploadState.url }
         } else if (kind === 'LINK') {
-        proof = { type: 'LINK', externalUrl: linkValue }
+            proof = { type: 'LINK', externalUrl: linkValue }
         } else {
-        proof = { type: 'TEXT', description: textValue }
+            proof = { type: 'TEXT', description: textValue }
         }
 
         const body: CreateCheckInBody = { milestoneId: milestone?.id ?? null, proofs: [proof] }
@@ -80,146 +80,167 @@ export default function SubmitProofDialog({ details, onClose }: SubmitProofDialo
 
         setError(undefined)
         create.mutate(body, {
-        onSuccess: () => setSent(true),
-        onError: (err) => setError(parseServerError(err, { fallback: T.failed }).form),
+            onSuccess: () => setSent(true),
+            onError: (err) => setError(parseServerError(err, { fallback: T.failed }).form),
         })
     }
 
     if (sent) {
         return (
-        <Modal title={T.sentTitle} onClose={onClose} size="narrow" hideHeader>
-            <ResultView
-            kind="success"
-            title={T.sentTitle}
-            text={T.sentText}
-            rows={[
-                { label: T.rowMilestone, value: stageName },
-                { label: T.rowStatus, value: T.statusOnReview, tone: 'warning' },
-            ]}
-            buttonText={T.backToPact}
-            onButton={onClose}
-            />
-        </Modal>
+            <Modal title={T.sentTitle} onClose={onClose} size="narrow" hideHeader>
+                <ResultView
+                    kind="success"
+                    title={T.sentTitle}
+                    text={T.sentText}
+                    rows={[
+                        { label: T.rowMilestone, value: stageName },
+                        { label: T.rowStatus, value: T.statusOnReview, tone: 'warning' },
+                    ]}
+                    buttonText={T.backToPact}
+                    onButton={onClose}
+                />
+            </Modal>
         )
     }
 
     return (
         <Modal title={rejected ? T.resubmitTitle : T.submitTitle} onClose={onClose}>
-        <form className={styles.form} onSubmit={handleSubmit} noValidate>
-            {rejected ? (
-            <div className={styles.rejected} role="alert">
-                <span className={styles.rejectedTitle}>{T.previousRejected}</span>
-                {rejection && (
-                <>
-                    <span className={styles.rejectedLabel}>{T.rejectedBy(rejection.reviewer.username)}</span>
-                    {rejection.comment && <span className={styles.rejectedReason}>{rejection.comment}</span>}
-                </>
-                )}
-                {attemptsLeft !== null && (
-                <span className={styles.rejectedLabel}>{T.attemptsLeft(attemptsLeft)}</span>
-                )}
-            </div>
-            ) : (
-            <section className={styles.info}>
-                <h3 className={styles.goalTitle}>{details.goal.title}</h3>
-                <div className={styles.infoRow}>
-                <div className={styles.infoCol}>
-                    <span className={styles.infoLabel}>{T.currentMilestone}</span>
-                    <span className={styles.infoValue}>{stageName}</span>
-                </div>
-                <div className={`${styles.infoCol} ${styles.infoEnd}`}>
-                    <span className={styles.infoLabel}>{T.milestoneDeadline}</span>
-                    <span className={styles.infoValue}>{formatDay(stageDeadline)}</span>
-                </div>
-                </div>
-            </section>
-            )}
-
-            <div className={styles.proof}>
-            <span className={auth.label} id={`${uid}-kind`}>{T.proofLabel}</span>
-            <div className={styles.kinds} role="radiogroup" aria-labelledby={`${uid}-kind`}>
-                {KINDS.map(({ key, label }) => (
-                <button
-                    key={key}
-                    type="button"
-                    role="radio"
-                    aria-checked={kind === key}
-                    className={`${styles.kind} ${kind === key ? styles.kindActive : ''}`}
-                    onClick={() => setKind(key)}
-                >
-                    {label}
-                </button>
-                ))}
-            </div>
-
-            {kind === 'FILE' && (
-                <FileDropzone
-                state={uploadState}
-                onSelect={(file) => void upload.start(file)}
-                onCancel={upload.cancel}
-                onRetry={upload.retry}
-                title={rejected ? T.dropTitleNew : T.dropTitle}
-                hint={rejected ? T.dropHintNew : T.dropHint}
-                />
-            )}
-
-            {kind === 'LINK' && (
-                <div className={auth.field}>
-                <label className={auth.label} htmlFor={`${uid}-link`}>{T.linkLabel}</label>
-                <input
-                    id={`${uid}-link`}
-                    type="url"
-                    className={`${auth.input} ${linkTouched && linkValue && !linkValid ? auth.inputError : ''}`}
-                    placeholder={T.linkPlaceholder}
-                    maxLength={LIMITS.proofLinkMax}
-                    value={link}
-                    onChange={(e) => setLink(e.target.value)}
-                    onBlur={() => setLinkTouched(true)}
-                />
-                {linkTouched && linkValue && !linkValid ? (
-                    <span className={auth.errorText}>{T.linkInvalid}</span>
+            <form className={styles.form} onSubmit={handleSubmit} noValidate>
+                {rejected ? (
+                    <div className={styles.rejected} role="alert">
+                        <span className={styles.rejectedTitle}>{T.previousRejected}</span>
+                        {rejection && (
+                            <>
+                                <span className={styles.rejectedLabel}>
+                                    {T.rejectedBy(rejection.reviewer.username)}
+                                </span>
+                                {rejection.comment && (
+                                    <span className={styles.rejectedReason}>{rejection.comment}</span>
+                                )}
+                            </>
+                        )}
+                        {attemptsLeft !== null && (
+                            <span className={styles.rejectedLabel}>{T.attemptsLeft(attemptsLeft)}</span>
+                        )}
+                    </div>
                 ) : (
-                    <span className={styles.hint}>{T.linkHint}</span>
+                    <section className={styles.info}>
+                        <h3 className={styles.goalTitle}>{details.goal.title}</h3>
+                        <div className={styles.infoRow}>
+                            <div className={styles.infoCol}>
+                                <span className={styles.infoLabel}>{T.currentMilestone}</span>
+                                <span className={styles.infoValue}>{stageName}</span>
+                            </div>
+                            <div className={`${styles.infoCol} ${styles.infoEnd}`}>
+                                <span className={styles.infoLabel}>{T.milestoneDeadline}</span>
+                                <span className={styles.infoValue}>{formatDay(stageDeadline)}</span>
+                            </div>
+                        </div>
+                    </section>
                 )}
-                </div>
-            )}
 
-            {kind === 'TEXT' && (
+                <div className={styles.proof}>
+                    <span className={auth.label} id={`${uid}-kind`}>
+                        {T.proofLabel}
+                    </span>
+                    <div className={styles.kinds} role="radiogroup" aria-labelledby={`${uid}-kind`}>
+                        {KINDS.filter(
+                            ({ key }) =>
+                                key !== 'FILE' || import.meta.env.VITE_FILE_UPLOAD_ENABLED === 'true',
+                        ).map(({ key, label }) => (
+                            <button
+                                key={key}
+                                type="button"
+                                role="radio"
+                                aria-checked={kind === key}
+                                className={`${styles.kind} ${kind === key ? styles.kindActive : ''}`}
+                                onClick={() => setKind(key)}
+                            >
+                                {label}
+                            </button>
+                        ))}
+                    </div>
+
+                    {kind === 'FILE' && (
+                        <FileDropzone
+                            state={uploadState}
+                            onSelect={(file) => void upload.start(file)}
+                            onCancel={upload.cancel}
+                            onRetry={upload.retry}
+                            title={rejected ? T.dropTitleNew : T.dropTitle}
+                            hint={rejected ? T.dropHintNew : T.dropHint}
+                        />
+                    )}
+
+                    {kind === 'LINK' && (
+                        <div className={auth.field}>
+                            <label className={auth.label} htmlFor={`${uid}-link`}>
+                                {T.linkLabel}
+                            </label>
+                            <input
+                                id={`${uid}-link`}
+                                type="url"
+                                className={`${auth.input} ${linkTouched && linkValue && !linkValid ? auth.inputError : ''}`}
+                                placeholder={T.linkPlaceholder}
+                                maxLength={LIMITS.proofLinkMax}
+                                value={link}
+                                onChange={(e) => setLink(e.target.value)}
+                                onBlur={() => setLinkTouched(true)}
+                            />
+                            {linkTouched && linkValue && !linkValid ? (
+                                <span className={auth.errorText}>{T.linkInvalid}</span>
+                            ) : (
+                                <span className={styles.hint}>{T.linkHint}</span>
+                            )}
+                        </div>
+                    )}
+
+                    {kind === 'TEXT' && (
+                        <div className={auth.field}>
+                            <label className={auth.label} htmlFor={`${uid}-text`}>
+                                {T.textLabel}
+                            </label>
+                            <textarea
+                                id={`${uid}-text`}
+                                className={`${auth.input} ${styles.textarea}`}
+                                placeholder={T.textPlaceholder}
+                                maxLength={LIMITS.proofTextMax}
+                                value={text}
+                                onChange={(e) => setText(e.target.value)}
+                            />
+                        </div>
+                    )}
+                </div>
+
                 <div className={auth.field}>
-                <label className={auth.label} htmlFor={`${uid}-text`}>{T.textLabel}</label>
-                <textarea
-                    id={`${uid}-text`}
-                    className={`${auth.input} ${styles.textarea}`}
-                    placeholder={T.textPlaceholder}
-                    maxLength={LIMITS.proofTextMax}
-                    value={text}
-                    onChange={(e) => setText(e.target.value)}
-                />
+                    <label className={auth.label} htmlFor={`${uid}-comment`}>
+                        {T.commentLabel}
+                    </label>
+                    <textarea
+                        id={`${uid}-comment`}
+                        className={`${auth.input} ${styles.textarea}`}
+                        placeholder={T.commentPlaceholder}
+                        maxLength={LIMITS.proofCommentMax}
+                        value={comment}
+                        onChange={(e) => setComment(e.target.value)}
+                    />
                 </div>
-            )}
-            </div>
 
-            <div className={auth.field}>
-            <label className={auth.label} htmlFor={`${uid}-comment`}>{T.commentLabel}</label>
-            <textarea
-                id={`${uid}-comment`}
-                className={`${auth.input} ${styles.textarea}`}
-                placeholder={T.commentPlaceholder}
-                maxLength={LIMITS.proofCommentMax}
-                value={comment}
-                onChange={(e) => setComment(e.target.value)}
-            />
-            </div>
+                {error && (
+                    <div className={auth.formError} role="alert">
+                        {error}
+                    </div>
+                )}
 
-            {error && <div className={auth.formError} role="alert">{error}</div>}
-
-            <div className={styles.actions}>
-            <button type="button" className={styles.cancel} onClick={onClose}>{T.cancel}</button>
-            <button type="submit" className={styles.submit} disabled={!canSubmit}>
-                {create.isPending ? T.submitting : rejected ? T.resubmit : T.submit}
-            </button>
-            </div>
-        </form>
+                <div className={styles.actions}>
+                    <button type="button" className={styles.cancel} onClick={onClose}>
+                        {T.cancel}
+                    </button>
+                    <button type="submit" className={styles.submit} disabled={!canSubmit}>
+                        {create.isPending ? T.submitting : rejected ? T.resubmit : T.submit}
+                    </button>
+                </div>
+            </form>
         </Modal>
     )
 }

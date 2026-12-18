@@ -30,12 +30,6 @@ export function dayAndMonth(iso: string): { day: string; month: string } | null 
     return { day: String(date.getDate()), month }
 }
 
-// Сумма строкой «500.00» в число 500
-export function toCoins(amount: string | number): number {
-    const value = Math.round(Number(amount))
-    return Number.isFinite(value) ? value : 0
-}
-
 // Сколько осталось до даты: «23 ч 15 мин» или «45 мин». Если время вышло, «0 мин»
 export function formatTimeLeft(iso: string, now: number): string {
     const end = new Date(iso).getTime()
