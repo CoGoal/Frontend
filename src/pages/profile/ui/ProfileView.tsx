@@ -1,14 +1,21 @@
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
 import { User } from 'lucide-react'
 import { MainLayout } from '../../../widgets/main-layout'
 import { GoalsList, type GoalsTab } from '../../../widgets/goals-list'
 import { SideCards } from '../../../widgets/side-cards'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { ROUTES } from '../../../shared/config/routes'
 import { useMyGoals } from '../../../features/pacts/api'
 import { ErrorLine } from '../../../features/pacts/Shared'
+import { EditProfileDialog } from '../../../features/profile'
 import type { Profile } from '../../../features/profile/model/types'
-import { ROUTES } from '../../../shared/config/routes'
-import { GOALS_TEXTS as G, PROFILE_VIEW_TEXTS as T } from '../../../shared/config/texts'
+import {
+    EDIT_DIALOG_TEXTS as ET,
+    GOALS_TEXTS as G,
+    PROFILE_VIEW_TEXTS as T,
+} from '../../../shared/config/texts'
 import StatsRow from '../../../shared/ui/StatsRow'
+import Toast from '../../../shared/ui/Toast'
 import styles from './ProfileView.module.css'
 
 // Вкладки блока «Мои цели и пакты» в профиле
@@ -27,11 +34,15 @@ const isHttpUrl = (url: string | null) => /^https?:\/\//i.test(url ?? '')
 
 export default function ProfileView({ profile }: ProfileViewProps) {
     const query = useMyGoals(profile.id)
-    const goals = query.data?.goals ?? []
+    const navigate = useNavigate()
+    const editOpen = useLocation().pathname === ROUTES.profileEdit
+    const close = () => navigate(ROUTES.profile, { replace: true })
+    const [saved, setSaved] = useState(false)
+
     const stats = [
         { label: T.completedGoals, value: profile.stats?.completedGoals ?? 0 },
         { label: T.activeGoals, value: profile.stats?.activePacts ?? 0 },
-        { label: T.completedPacts, value: query.data?.finished ?? 0 },
+        { label: T.completedPacts, value: profile.stats?.completedPacts ?? query.data?.finished ?? 0 },
         { label: T.coins, value: profile.coins },
     ]
 
@@ -60,9 +71,13 @@ export default function ProfileView({ profile }: ProfileViewProps) {
                     </div>
                 </div>
 
-                <Link to={ROUTES.profileEdit} className={styles.editButton}>
+                <button
+                    type="button"
+                    className={styles.editButton}
+                    onClick={() => navigate(ROUTES.profileEdit)}
+                >
                     {T.edit}
-                </Link>
+                </button>
             </section>
 
             <StatsRow items={stats} ariaLabel={T.statsLabel} />
@@ -73,10 +88,22 @@ export default function ProfileView({ profile }: ProfileViewProps) {
                 ) : query.error ? (
                     <ErrorLine error={query.error} />
                 ) : (
-                    <GoalsList title={G.title} tabs={GOAL_TABS} goals={goals} />
+                    <GoalsList title={G.title} tabs={GOAL_TABS} goals={query.data?.goals ?? []} />
                 )}
                 <SideCards achievements={profile.achievements ?? []} />
             </div>
+
+            {editOpen && (
+                <EditProfileDialog
+                    profile={profile}
+                    onClose={close}
+                    onSaved={() => {
+                        close()
+                        setSaved(true)
+                    }}
+                />
+            )}
+            {saved && <Toast title={ET.toastTitle} text={ET.toastText} onClose={() => setSaved(false)} />}
         </MainLayout>
     )
 }

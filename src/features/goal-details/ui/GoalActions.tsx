@@ -4,8 +4,8 @@ import { Pencil, Plus, Trash2 } from 'lucide-react'
 import type { GoalDetails, Milestone } from '../../../entities/goal'
 import { ROUTES } from '../../../shared/config/routes'
 import { moneyInput } from '../../../shared/lib/money'
-import { useAction, useRead } from '../../pacts/api'
-import type { Invitation } from '../../pacts/types'
+import { useAction } from '../../pacts/api'
+import { useOutgoingInvitations } from '../../pacts/api/usePacts'
 import { ErrorLine } from '../../pacts/Shared'
 import { useProfile } from '../../profile/api'
 import { useCategories, useCharities } from '../../create-goal/api/useDictionaries'
@@ -139,7 +139,7 @@ function Editor({ goal, stage, onClose }: Props & { stage?: Milestone | null }) 
 }
 
 function Join({ goal, focus }: { goal: GoalDetails; focus?: boolean }) {
-    const requests = useRead<Invitation[]>('/invitations?direction=outgoing&status=PENDING')
+    const requests = useOutgoingInvitations('PENDING')
     const action = useAction()
     const [text, setText] = useState('')
     const sent = requests.data?.find((i) => i.goal.id === goal.id)

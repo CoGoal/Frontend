@@ -1,0 +1,218 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.subtitle {
+    margin: -8px 0 0;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+}
+
+.photo {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.photoSide {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-width: 0;
+}
+
+.photoButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 9px 16px;
+    border: 1px solid var(--color-primary);
+    border-radius: 10px;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--color-primary);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.photoButton:hover:not(:disabled) {
+    background: var(--color-soft);
+}
+
+.photoButton:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.photoHint {
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+}
+
+.removePhoto {
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--color-danger);
+    cursor: pointer;
+}
+
+.removePhoto:hover {
+    text-decoration: underline;
+}
+
+.hint {
+    font-size: 11px;
+    line-height: 16px;
+    color: var(--color-text-secondary);
+}
+
+/* Серое поле с почтой и кнопкой «Изменить» */
+.emailRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-page);
+}
+
+.emailValue {
+    min-width: 0;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+    overflow-wrap: anywhere;
+}
+
+.emailButton {
+    flex-shrink: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--color-primary);
+    cursor: pointer;
+}
+
+.emailButton:hover {
+    text-decoration: underline;
+}
+
+.confirmed {
+    font-size: 12px;
+    line-height: 20px;
+    color: #2f855a;
+}
+
+.emailForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: var(--color-page);
+}
+
+.success {
+    margin: 0;
+    font-size: 13px;
+    line-height: 20px;
+    color: #2f855a;
+}
+
+.emailSend {
+    align-self: flex-start;
+    padding: 8px 16px;
+    border: 1px solid var(--color-primary);
+    border-radius: 8px;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--color-primary);
+    cursor: pointer;
+}
+
+.emailSend:hover:not(:disabled) {
+    background: var(--color-soft);
+}
+
+.emailSend:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.cancel,
+.save {
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.cancel {
+    border: 1px solid var(--color-primary);
+    background: #ffffff;
+    color: var(--color-primary);
+}
+
+.cancel:hover {
+    background: var(--color-soft);
+}
+
+.save {
+    border: 1px solid var(--color-primary);
+    background: var(--color-primary);
+    color: #ffffff;
+}
+
+.save:hover:not(:disabled) {
+    background: var(--color-hover);
+    border-color: var(--color-hover);
+}
+
+.save:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.photoButton:focus-visible,
+.removePhoto:focus-visible,
+.emailButton:focus-visible,
+.emailSend:focus-visible,
+.cancel:focus-visible,
+.save:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}

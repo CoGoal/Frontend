@@ -32,3 +32,30 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+.top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.icon {
+    flex-shrink: 0;
+}
+
+.primary {
+    color: var(--color-primary);
+}
+
+.warning {
+    color: #b7791f;
+}
+
+.success {
+    color: #2f855a;
+}
+
+.danger {
+    color: var(--color-danger);
+}

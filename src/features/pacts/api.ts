@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { api } from '../../entities/session/api/client'
-import type { Card, Invitation, Page, PactRow } from './types'
+import type { Card, Page, PactRow } from './types'
 import type { GoalSummary } from '../../entities/goal'
 
 export function useRead<T>(path: string, interval = 0, enabled = true) {
@@ -11,8 +11,6 @@ export function useRead<T>(path: string, interval = 0, enabled = true) {
         enabled,
     })
 }
-
-export const useInbox = () => useRead<Invitation[]>('/invitations?direction=incoming&status=PENDING', 20000)
 
 interface Action {
     path: string
@@ -35,7 +33,7 @@ export function useAction<T = void>() {
 }
 
 // Вкладки профиля и счётчики учитывают все страницы, не только первую.
-async function collect<T>(path: string, signal: AbortSignal) {
+export async function collect<T>(path: string, signal: AbortSignal) {
     const items: T[] = []
     for (let page = 0; ; page++) {
         const part = await api<Page<T>>(path + '?size=100&page=' + page, { signal })

@@ -5,6 +5,7 @@ export interface ProfileStats {
     completedGoals: number
     activePacts: number
     failedGoals: number
+    completedPacts?: number
 }
 
 // Достижение: например, «Первая победа»

@@ -25,6 +25,7 @@ export interface FeedGoal {
     createdAt: string
     depositAmount: string
     participantsCount: number
+    participantLimit: number
     authorUsername: string
     authorAvatarUrl: string | null
 }

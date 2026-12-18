@@ -1,15 +1,15 @@
 import { useNavigate } from 'react-router-dom'
 import { ProfileGate } from '../../../widgets/profile-gate'
 import { ROUTES } from '../../../shared/config/routes'
-import EditProfilePage from './EditProfilePage'
+import SettingsPage from './SettingsPage'
 
-export default function EditProfileScreen() {
+export default function SettingsScreen() {
     const navigate = useNavigate()
 
     return (
         <ProfileGate>
         {(profile) => (
-            <EditProfilePage
+            <SettingsPage
             profile={profile}
             onLoggedOut={() => navigate(ROUTES.login, { replace: true })}
             />

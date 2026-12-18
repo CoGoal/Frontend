@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useRead, useAction } from '../../features/pacts/api'
 import { Empty, ErrorLine, UserLink } from '../../features/pacts/Shared'
 import type { Invitation, Pact } from '../../features/pacts/types'
@@ -18,7 +18,11 @@ const states = {
 export default function Invitations() {
     const [incoming, setIncoming] = useState(true)
     const [status, setStatus] = useState('PENDING')
-    const [id, setId] = useState<number>()
+    const [params, setParams] = useSearchParams()
+    const id = Number(params.get('id')) || undefined
+    function setId(next?: number) {
+        setParams(next ? { id: String(next) } : {}, { replace: true })
+    }
     const direction = incoming ? 'incoming' : 'outgoing'
     const list = useRead<Invitation[]>('/invitations?direction=' + direction + '&status=' + status, 20000)
     const [notice, setNotice] = useState('')

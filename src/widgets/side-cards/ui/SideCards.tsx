@@ -3,7 +3,7 @@ import type { LucideIcon } from 'lucide-react'
 import { ArrowRight, Inbox, Medal, Handshake, Trophy } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { ROUTES } from '../../../shared/config/routes'
-import { useInbox } from '../../../features/pacts/api'
+import { useInvitations } from '../../../features/pacts/api/usePacts'
 import type { Achievement } from '../../../features/profile/model/types'
 import { SIDE_CARDS_TEXTS as T } from '../../../shared/config/texts'
 import styles from './SideCards.module.css'
@@ -38,7 +38,7 @@ interface SideCardsProps {
 }
 
 export default function SideCards({ achievements }: SideCardsProps) {
-    const incoming = useInbox()
+    const incoming = useInvitations()
     return (
         <aside className={styles.column}>
             <SideCard icon={Inbox} title="Приглашения" to={ROUTES.inbox} linkText="Все заявки">

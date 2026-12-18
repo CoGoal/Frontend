@@ -14,3 +14,9 @@ export function rubles(amount: string) {
         ' ₽'
     )
 }
+
+// API передаёт залог в рублях с двумя знаками после точки.
+export function sumDeposits(amounts: string[]) {
+    const total = amounts.reduce((sum, amount) => sum + BigInt(amount.replace('.', '')), 0n)
+    return rubles(String(total / 100n) + '.' + String(total % 100n).padStart(2, '0'))
+}

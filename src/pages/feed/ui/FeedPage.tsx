@@ -1,3 +1,6 @@
+import { JoinPactDialog } from '../../../features/join-pact'
+import { pactKind } from '../../../entities/pact'
+import { useOutgoingInvitations } from '../../../features/pacts'
 import { useEffect, useState } from 'react'
 import { useCategories } from '../../../features/create-goal/api/useDictionaries'
 import { useRead } from '../../../features/pacts/api'
@@ -18,6 +21,8 @@ interface FeedPageProps {
 }
 
 export default function FeedPage({ profile }: FeedPageProps) {
+    const [joinGoal, setJoinGoal] = useState<FeedGoal>()
+    const outgoing = useOutgoingInvitations('PENDING')
     const [filters, setFilters] = useState<FeedFilters>(DEFAULT_FILTERS)
     const [details, setDetails] = useState<{ id: number; focus?: boolean }>()
 
@@ -68,7 +73,10 @@ export default function FeedPage({ profile }: FeedPageProps) {
                         <FeedGoalCard
                             key={goal.id}
                             goal={goal}
-                            onDetails={(id, focus) => setDetails({ id, focus })}
+                            onDetails={(id, focus) => {
+                                if (focus && !outgoing.data?.some((i) => i.goal.id === id)) setJoinGoal(goal)
+                                else setDetails({ id, focus })
+                            }}
                         />
                     ))}
                 </div>
@@ -86,6 +94,20 @@ export default function FeedPage({ profile }: FeedPageProps) {
                 </div>
             )}
             <Pager page={page} total={feed.data?.totalPages ?? 0} change={setPage} />
+            {joinGoal && (
+                <JoinPactDialog
+                    goal={{
+                        id: joinGoal.id,
+                        title: joinGoal.title,
+                        categoryName: joinGoal.category,
+                        pactType: pactKind(joinGoal.participantLimit),
+                        deadline: joinGoal.deadline,
+                        depositAmount: joinGoal.depositAmount,
+                        author: { username: joinGoal.authorUsername, avatarUrl: joinGoal.authorAvatarUrl },
+                    }}
+                    onClose={() => setJoinGoal(undefined)}
+                />
+            )}
             {details && (
                 <GoalDetailsDialog
                     goalId={details.id}

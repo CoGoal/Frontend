@@ -1,11 +1,6 @@
 import type { GoalDetails, Milestone } from '../../entities/goal'
 
-export interface Page<T> {
-    items: T[]
-    page: number
-    totalPages: number
-    totalItems: number
-}
+export type { Page } from '../../shared/api/types'
 export type Person = GoalDetails['author']
 export interface Card
     extends Pick<
@@ -47,25 +42,10 @@ export interface Invitation {
     status: 'PENDING' | 'DECLINED' | 'ACCEPTED' | 'EXPIRED'
     kind: 'INVITE' | 'JOIN_REQUEST'
     message: string | null
+    createdAt: string
     expiresAt: string
 }
-export interface Member {
-    participantId: number
-    user: Person
-    isAuthor: boolean
-    status: 'ACTIVE' | 'FAILED' | 'COMPLETED' | 'LEFT'
-    depositStatusLabel: string | null
-    completedMilestones: number
-}
-export interface Pact {
-    id: number
-    status: PactStatus
-    participants: Member[]
-    goal: GoalDetails
-    myParticipantId: number
-    financialTerms: { rewardCoins: number }
-    termination: { canTerminate: boolean; votedParticipantIds: number[]; requiredVotes: number }
-}
+export type { PactParticipant as Member, PactDetails as Pact } from '../../entities/pact'
 export interface Deposit {
     amount: string
     statusLabel: string
