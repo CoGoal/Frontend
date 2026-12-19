@@ -114,7 +114,11 @@ function PactDetailsContent({ details, onToPacts }: { details: PactDetails; onTo
     const [editing, setEditing] = useState(false)
     const action = useAction()
     const path = '/pacts/' + details.id
-    const payment = useRead<Deposit>(path + '/deposits/me', 20000, !!me?.depositStatus)
+    const depositPath = path + '/deposits/me'
+    const payment = useRead<Deposit>(depositPath, 20000, !!me?.depositStatus)
+    const confirmDeposit = useAction<PactDetails>()
+    const confirmed = participants.filter((participant) => participant.depositStatus === 'PAID').length
+    const canConfirm = payment.data?.canConfirmDemo && me?.depositStatus === 'PENDING_PAYMENT'
 
     // Окно отчёта можно открыть и по ссылке с карточки пакта (?report=1)
     const [searchParams, setSearchParams] = useSearchParams()
@@ -373,9 +377,34 @@ function PactDetailsContent({ details, onToPacts }: { details: PactDetails; onTo
                         </span>
                         <ErrorLine error={payment.error} />
                         {details.status === 'AWAITING_DEPOSITS' && (
-                            <p className={styles.hint}>
-                                Пакт начнётся после внесения всех залогов. Оплата в этой версии недоступна.
-                            </p>
+                            <>
+                                <span role="status" className={styles.hint}>
+                                    Внесли залог {confirmed} из {participants.length}. Пакт начнётся, когда
+                                    все участники подтвердят свои залоги.
+                                </span>
+                                {canConfirm && (
+                                    <>
+                                        <button
+                                            type="button"
+                                            className="cg-btn"
+                                            disabled={confirmDeposit.isPending}
+                                            onClick={() => confirmDeposit.mutate({ path: depositPath + '/demo' })}
+                                        >
+                                            {confirmDeposit.isPending ? 'Подтверждаем…' : 'Внести тестовый залог'}
+                                        </button>
+                                        <p className={styles.hint}>Деньги и монеты не списываются.</p>
+                                    </>
+                                )}
+                                {me?.depositStatus === 'PENDING_PAYMENT' && payment.data && !canConfirm && (
+                                    <p className={styles.hint}>Внесение залога сейчас недоступно.</p>
+                                )}
+                                <ErrorLine error={confirmDeposit.error} />
+                            </>
+                        )}
+                        {confirmDeposit.isSuccess && (
+                            <span role="status" className="cg-note">
+                                Тестовый залог внесён. {isActive ? 'Пакт активен.' : ''}
+                            </span>
                         )}
                         <details className="cg-stack">
                             <summary>{T.refundTerms}</summary>
