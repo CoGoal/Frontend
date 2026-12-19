@@ -47,6 +47,7 @@ export interface Invitation {
 }
 export type { PactParticipant as Member, PactDetails as Pact } from '../../entities/pact'
 export interface Deposit {
+    canConfirmDemo: boolean
     amount: string
     statusLabel: string
     nextAction: string | null

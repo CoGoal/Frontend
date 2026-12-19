@@ -15,9 +15,9 @@ export function usePacts() {
 }
 
 export function usePactDetails(pactId: number) {
-    return useQuery({
+    return useQuery<PactDetails>({
         queryKey: queryKeys.pact(pactId),
-        refetchInterval: 15000,
+        refetchInterval: (query) => query.state.data?.status === 'AWAITING_DEPOSITS' ? 5000 : 15000,
         queryFn: ({ signal }) => api<PactDetails>(`${ENDPOINTS.pacts}/${pactId}`, { signal }),
     })
 }
