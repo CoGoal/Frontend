@@ -26,10 +26,18 @@ React, TypeScript, Vite и React Query. Все запросы идут чере�
 Для запуска с тестовыми залогами используйте `compose.cogoal-local.yaml` из репозитория Backend. В Windows при соседних клонах и настроенном `Backend/.env` выполните из папки Frontend
 
 ```powershell
-..\Backend\Start-CoGoal.cmd
+..\Backend\Start-CoGoal.cmd local
 ```
 
 Скрипт собирает оба проекта. Откройте [CoGoal](http://localhost:5173), [Swagger](http://localhost:8088/swagger-ui.html) или [Mailpit](http://localhost:8026). Настройки стенда и команда запуска для других платформ приведены в README бэкенда.
+
+### Переключение между локальной базой и Neon
+
+Чтобы запустить стенд с облачными базами, настройте подключения в `Backend/.env` по [инструкции Backend](https://github.com/CoGoal/Backend#базы-neon) и выполните `..\Backend\Start-CoGoal.cmd neon`. Доступ к базе нужен только бэкенду.
+
+Сборка для Neon использует `VITE_STORAGE_SCOPE=neon`. Так токены и отметки прочтения приглашений хранятся отдельно, даже если адрес сайта и ID пользователей совпадают. При первом переходе в другое окружение войдите заново. Локальная сборка сохраняет прежние ключи браузера.
+
+Общий Compose передаёт настройку при сборке. При отдельном запуске фронтенда или Vite задайте `VITE_STORAGE_SCOPE=neon` в `Frontend/.env`. После смены окружения пересоберите контейнер через `docker compose up -d --build --wait` или перезапустите Vite. Значения `VITE_*` доступны в браузере, поэтому не храните в них секреты.
 
 ## Стандартный Compose
 
