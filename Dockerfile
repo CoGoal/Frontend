@@ -3,6 +3,7 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
+ARG VITE_STORAGE_SCOPE=local
 RUN npm run lint && npm test && npm run build
 
 FROM nginx:stable-alpine

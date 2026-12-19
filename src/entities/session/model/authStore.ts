@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { Tokens } from '../../../shared/api/types'
+import { browserKeys } from '../../../shared/lib/storageKeys'
 
 export interface AuthState {
   accessToken: string | null
@@ -22,6 +23,6 @@ export const useAuthStore = create<AuthState>()(persist((set) => ({
     accessToken: null, refreshToken: null, notice, sessionId: state.sessionId + 1,
   })),
 }), {
-  name: 'cogoal-auth',
+  name: browserKeys.auth,
   partialize: ({ accessToken, refreshToken }) => ({ accessToken, refreshToken }),
 }))

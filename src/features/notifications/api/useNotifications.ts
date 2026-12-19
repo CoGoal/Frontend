@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useInvitations } from '../../pacts/api/usePacts'
 import { useProfile } from '../../profile/api'
 import { queryKeys } from '../../../shared/api/queryKeys'
+import { browserKeys } from '../../../shared/lib/storageKeys'
 import type { AppNotification } from '../model/types'
 
 // Пока нет отдельного сервиса уведомлений, показываем входящие заявки.
@@ -9,7 +10,7 @@ import type { AppNotification } from '../model/types'
 function useReadIds() {
     const id = useProfile().data?.id
     const key = [...queryKeys.notifications, 'read', id]
-    const storageKey = 'cogoal:invitations:read:' + id
+    const storageKey = browserKeys.readInvitations(id)
     const { data = [] } = useQuery<number[]>({
         queryKey: key,
         queryFn: () => {
